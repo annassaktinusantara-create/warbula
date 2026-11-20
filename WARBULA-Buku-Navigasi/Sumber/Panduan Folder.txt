@@ -1,0 +1,9 @@
+SUMBER WARBULA
+
+Gambar: foto, peta, logo, sampul, dan tangkapan layar data penduduk.
+Video: daftar tautan sumber; tidak berisi berkas video lokal.
+PDF dan Buku: tujuh PDF asli yang diberikan pengguna.
+Daftar Pustaka WARBULA.docx: sumber bacaan, kredit foto, peta, dan video mengikuti buku.
+Inventaris Sumber.csv: berkas asal dan checksum SHA-256 untuk pemeriksaan salinan.
+
+Berkas asli hanya disalin. Kredit dan ketentuan pemakaian mengikuti sumber masing-masing. Dokumen mencerminkan isi buku pada 16 November 2026.
