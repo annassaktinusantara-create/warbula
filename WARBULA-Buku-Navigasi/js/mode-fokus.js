@@ -101,13 +101,11 @@
 
 /* Sesi 75: Rel Bab di Mode Fokus (jalur bab di tepi bawah layar + sisa baca di pil) */
 (function () {
-  let tries = 0;
   function boot() {
     const R = window.__rb,
       tabEls = R && R.t(),
       lab = document.getElementById('fpLabel');
     if (!tabEls || !lab || !window.__updateTabs) {
-      if (++tries < 60) setTimeout(boot, 250);
       return;
     }
     const chapters = R.c(),
@@ -195,16 +193,14 @@
       upd(window.__lastV0);
     } catch (e) {}
   }
-  boot();
+  saatSiap(boot);
 })();
 
 /* Sesi 76: Geser di Rel Bab (scrub) dengan balon judul bab; lepas jari = pindah bab */
 (function () {
-  let n = 0;
   function boot() {
     const rel = document.querySelector('.rel-bab');
     if (!rel) {
-      if (++n < 60) setTimeout(boot, 250);
       return;
     }
     const tip = document.createElement('div');
@@ -298,17 +294,15 @@
       if (!drag) hide();
     });
   }
-  boot();
+  saatSiap(boot);
 })();
 
 /* Sesi 77: Mode Fokus diingat per perangkat (localStorage warbula-fokus) */
 (function () {
-  let n = 0,
-    ready = false;
+  let ready = false;
   function boot() {
     const b = document.getElementById('focusButton');
     if (!b) {
-      if (++n < 60) setTimeout(boot, 250);
       return;
     }
     let want = false;
@@ -324,17 +318,15 @@
       } catch (e) {}
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
-  setTimeout(boot, 600);
+  saatSiap(boot);
 })();
 
 /* Sesi 78: Judul bab muncul sebentar di Rel saat pindah bab di Mode Fokus */
 (function () {
-  let n = 0;
   function boot() {
     const rel = document.querySelector('.rel-bab'),
       tip = rel && rel.querySelector('.rb-tip');
     if (!tip) {
-      if (++n < 60) setTimeout(boot, 250);
       return;
     }
     let last = null,
@@ -364,16 +356,14 @@
     new MutationObserver(check).observe(rel, { attributes: true, attributeFilter: ['class'], subtree: true });
     check();
   }
-  setTimeout(boot, 900);
+  saatSiap(boot);
 })();
 
 /* Sesi 79: Rel Bab: getar halus saat scrub melewati batas bab (HP) + panah kiri/kanan/Home/End di rel */
 (function () {
-  let n = 0;
   function boot() {
     const rel = document.querySelector('.rel-bab');
     if (!rel) {
-      if (++n < 60) setTimeout(boot, 250);
       return;
     }
     const segs = () => Array.from(rel.querySelectorAll('.rb-seg'));
@@ -407,18 +397,16 @@
       true
     );
   }
-  setTimeout(boot, 900);
+  saatSiap(boot);
 })();
 
 /* Sesi 80: Intip Bab: kartu pratinjau (foto, judul, kalimat pembuka, sisa baca) di atas Rel Bab saat menggeser/melayang; isi dari naskah */
 (function () {
-  let n = 0;
   function boot() {
     const R = window.__rb,
       rel = document.querySelector('.rel-bab'),
       tip = rel && rel.querySelector('.rb-tip');
     if (!R || !tip || !R.c()) {
-      if (++n < 60) setTimeout(boot, 250);
       return;
     }
     const chapters = R.c(),
@@ -501,16 +489,14 @@
     new MutationObserver(sync).observe(rel, { attributes: true, attributeFilter: ['class'], subtree: true });
     sync();
   }
-  setTimeout(boot, 1000);
+  saatSiap(boot);
 })();
 
 /* Sesi 82: tombol Getar di pil Fokus (hanya bila perangkat mendukung navigator.vibrate); pilihan di localStorage warbula-getar */
 (function () {
-  let n = 0;
   function boot() {
     const ex = document.getElementById('fpExit');
     if (!ex) {
-      if (++n < 60) setTimeout(boot, 250);
       return;
     }
     if (!navigator.vibrate || document.getElementById('fpGetar')) return;
@@ -549,5 +535,5 @@
     paint();
     ex.before(b);
   }
-  setTimeout(boot, 900);
+  saatSiap(boot);
 })();

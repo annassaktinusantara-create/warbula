@@ -43,8 +43,13 @@
     true
   );
   addEventListener('resize', sync);
-  setInterval(sync, 700);
-  setTimeout(sync, 600);
+  document.addEventListener('warbula:halaman', sync);
+  saatSiap(() => {
+    sync();
+    const r = document.getElementById('tabRail');
+    if (r) new ResizeObserver(sync).observe(r);
+    if (document.fonts) document.fonts.ready.then(sync);
+  });
 })();
 
 /* Sesi 88: Tampilan HP sesuai mockup (pil Lanjut Membaca, bilah tab bawah, tombol Lainnya) */
@@ -158,8 +163,10 @@
       res ? 'Lanjut membaca, halaman ' + n + ', ' + pc + ' persen selesai' : 'Mulai menjelajah buku'
     );
   }
-  setInterval(sync, 500);
-  setTimeout(sync, 300);
+  saatSiap(sync);
+  document.addEventListener('warbula:halaman', sync);
+  addEventListener('resize', sync);
+  mq.addEventListener('change', sync);
 })();
 
 /* Sesi 90: Laci alat di bilah bawah HP (semua alat muat, tanpa menghapus fitur) */
@@ -212,7 +219,7 @@
       sh.append(b);
     });
   }
-  setInterval(fill, 700);
+  saatSiap(fill); // sesudah blok Sesi 88 membuat #moreSheet (urutan saatSiap dijaga)
 })();
 
 /* Sesi 91: header HP hanya 2 tombol (Tentang & ekspor + Daftar isi); alat lain pindah ke laci */
@@ -233,5 +240,5 @@
     b.onclick = () => oa.click();
     act.insertBefore(b, oc);
   }
-  setInterval(mk, 500);
+  saatSiap(mk);
 })();

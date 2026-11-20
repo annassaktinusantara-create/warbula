@@ -1,5 +1,13 @@
 'use strict';
 const $ = s => document.querySelector(s);
+/* Sinyal antar-file:
+   - 'warbula:siap'    sekali, di akhir init() (buku, tab, rel, dsb. sudah dibuat)
+   - 'warbula:halaman' setiap render() (halaman yang tampak berubah)
+   File fitur memakai saatSiap(fn) alih-alih menunggu dengan setTimeout berulang. */
+function saatSiap(fn) {
+  if (window.__siap) fn();
+  else document.addEventListener('warbula:siap', () => fn(), { once: true });
+}
 /* MUAT-ISI: content.js dimuat dengan nomor versi yang sama dengan file ini (?v=menu-N di index.html).
    build_single.py mengganti blok ini dengan setTimeout(init). */
 const script = document.createElement('script');
@@ -751,6 +759,7 @@ function init() {
     }
   }
   function render() {
+    queueMicrotask(() => document.dispatchEvent(new Event('warbula:halaman')));
     fitCanvases();
     try {
       window.fitText && window.fitText();
@@ -1862,7 +1871,6 @@ function init() {
       $('#kcBar').style.width = (all.length ? (n / all.length) * 100 : 0) + '%';
     }
     function show() {
-      if (P.parentNode !== document.body) document.body.append(P);
       paint();
       const rest = left();
       const isEnd = !rest.length;
@@ -3116,8 +3124,18 @@ function init() {
       queue.push(...baru);
       show();
     }
+    // Lencana hanya bisa berubah setelah pembaca berbuat sesuatu (ketuk, ketik, balik halaman),
+    // jadi diperiksa sesudah aksi itu, bukan tiap 2 detik. Cadangan lambat untuk waktu baca (jam baca).
+    let checkT = 0;
+    const soon = () => {
+      clearTimeout(checkT);
+      checkT = setTimeout(check, 400);
+    };
+    ['click', 'keydown', 'change'].forEach(t => document.addEventListener(t, soon, true));
+    document.addEventListener('warbula:halaman', soon);
+    document.addEventListener('close', soon, true); // dialog ditutup: notifikasi yang tertahan boleh tampil
     setTimeout(check, 2500);
-    setInterval(check, 2000);
+    setInterval(check, 15000);
     const D = document.getElementById('badgeDialog'),
       sb = document.getElementById('bgShare');
     function drawBadges() {
@@ -3753,4 +3771,6 @@ function init() {
     });
     window.__notes = { open, get: () => L.slice() };
   })();
+  window.__siap = true;
+  document.dispatchEvent(new Event('warbula:siap'));
 }
