@@ -18,7 +18,7 @@ Saat berpindah akun, unggah seluruh isi ZIP ke repositori akun teman. Penanda ba
 ## Mengembangkan isi
 
 - `content.js`: semua 32 halaman dan daftar bab. Edit judul, teks, catatan, dan status di sini.
-- `app.js`: renderer dan perilaku pembaca buku.
+- `js/`: kode pembaca buku. `inti.js` (renderer, memuat content.js), lalu fitur tambahan: `mode-malam.js`, `mode-fokus.js`, `tampilan-hp.js`, `muat-teks.js`. Urutan dimuat diatur di index.html.
 - `style.css`: tampilan, warna, ukuran tulisan, dan tata letak responsif.
 - `assets/`: sampul dan dua logo dari pengguna. Tambahkan foto berizin di sini.
 - `index.html`: kerangka halaman dan metadata.
