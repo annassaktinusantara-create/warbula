@@ -18,7 +18,7 @@ Saat berpindah akun, unggah seluruh isi ZIP ke repositori akun teman. Penanda ba
 ## Mengembangkan isi
 
 - `content.js`: semua 32 halaman dan daftar bab. Edit judul, teks, catatan, dan status di sini.
-- `js/`: kode pembaca buku. `inti.js` (renderer, memuat content.js), lalu fitur tambahan: `mode-malam.js`, `mode-fokus.js`, `tampilan-hp.js`, `muat-teks.js`. Urutan dimuat diatur di index.html.
+- `js/`: kode pembaca buku. `inti.js` memuat content.js dan membangun buku (init); di akhir init ia mengirim sinyal `warbula:siap` dan objek `window.__app` (variabel bersama). File fitur berjalan saat sinyal itu lewat `saatSiap(app => ...)`: `istilah.js`, `lencana.js`, `peta-halaman.js`, `jejak-baca.js`, `lencana-notifikasi.js`, `intip-dan-tab.js`, `catatan.js`, `mode-malam.js`, `mode-fokus.js`, `tampilan-hp.js`, `muat-teks.js`. Urutan dimuat diatur di index.html.
 - `style.css`: tampilan, warna, ukuran tulisan, dan tata letak responsif.
 - `assets/`: sampul dan dua logo dari pengguna. Tambahkan foto berizin di sini.
 - `index.html`: kerangka halaman dan metadata.

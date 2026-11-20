@@ -9,7 +9,7 @@
       content="WARBULA — buku saku digital untuk menjelajahi warisan budaya lokal Ngawi."
     />
     <title>Kebudayaan Ngawi · WARBULA</title>
-    <link rel="stylesheet" href="./style.css?v=menu-133" />
+    <link rel="stylesheet" href="./style.css?v=menu-134" />
   </head>
   <body>
     <header class="topbar">
@@ -428,11 +428,19 @@
       <p id="shareNote" role="status" aria-live="polite"></p>
     </dialog>
     <script src="./assets/vendor/page-flip.browser.js"></script>
-    <!-- Urutan penting: inti.js dulu (memuat content.js lalu init), lalu fitur tambahan. -->
-    <script src="./js/inti.js?v=menu-133"></script>
-    <script src="./js/mode-malam.js?v=menu-133"></script>
-    <script src="./js/mode-fokus.js?v=menu-133"></script>
-    <script src="./js/tampilan-hp.js?v=menu-133"></script>
-    <script src="./js/muat-teks.js?v=menu-133"></script>
+    <!-- Urutan penting: inti.js dulu (memuat content.js lalu init). File fitur berjalan saat sinyal
+         warbula:siap, urut sesuai daftar ini (intip-dan-tab.js membuat tab yang dipakai mode-fokus.js). -->
+    <script src="./js/inti.js?v=menu-134"></script>
+    <script src="./js/istilah.js?v=menu-134"></script>
+    <script src="./js/lencana.js?v=menu-134"></script>
+    <script src="./js/peta-halaman.js?v=menu-134"></script>
+    <script src="./js/jejak-baca.js?v=menu-134"></script>
+    <script src="./js/lencana-notifikasi.js?v=menu-134"></script>
+    <script src="./js/intip-dan-tab.js?v=menu-134"></script>
+    <script src="./js/catatan.js?v=menu-134"></script>
+    <script src="./js/mode-malam.js?v=menu-134"></script>
+    <script src="./js/mode-fokus.js?v=menu-134"></script>
+    <script src="./js/tampilan-hp.js?v=menu-134"></script>
+    <script src="./js/muat-teks.js?v=menu-134"></script>
   </body>
 </html>

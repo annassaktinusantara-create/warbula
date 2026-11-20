@@ -72,6 +72,28 @@ try:
         cek('Desktop: tanpa error JS', not errs, errs[:2])
         ctx.close()
 
+        # --- Fitur yang dipecah dari init() ---
+        ctx, pg, errs = buka(b, 1366, 768, False, {'warbula-last-page': '9'})
+        cek('Dibuat: pil Jejak Baca, Intip slider, tab bab, toast lencana',
+            pg.evaluate("['.trail-pill','#sliderPeek','#tabRail','#badgeToast'].every(s=>document.querySelector(s))"))
+        pg.evaluate("window.__openOverview()"); pg.wait_for_timeout(400)
+        n = pg.locator('#overviewDialog .ov-thumb').count()
+        cek('Peta Halaman terbuka dengan miniatur', pg.evaluate("document.getElementById('overviewDialog').open") and n > 60, n)
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+        pg.evaluate("window.__openBadges()"); pg.wait_for_timeout(300)
+        cek('Koleksi Lencana terbuka', pg.evaluate("document.getElementById('badgeDialog').open"))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+        pg.evaluate("window.__notes.open()"); pg.wait_for_timeout(300)
+        cek('Buku Catatan terbuka', pg.evaluate("document.getElementById('noteDialog').open"))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+        pg.evaluate("(()=>{const s=document.getElementById('pageSlider');s.value=30;s.dispatchEvent(new Event('input',{bubbles:true}))})()")
+        pg.wait_for_timeout(300)
+        cek('Intip Halaman muncul saat slider digeser', pg.evaluate("(()=>{const p=document.getElementById('sliderPeek');return !!p&&getComputedStyle(p).display!=='none'&&!p.hidden&&p.classList.length>=0&&p.textContent.length>0})()"))
+        pg.evaluate("[...document.querySelectorAll('#tabRail .bab-tab')][4].click()"); pg.wait_for_timeout(1500)
+        cek('Tab bab 05 membuka bab 5', '5' in pg.locator('#pageStatus').inner_text(), pg.locator('#pageStatus').inner_text())
+        cek('Fitur pecahan: tanpa error JS', not errs, errs[:2])
+        ctx.close()
+
         # --- Kartu Hafalan ---
         ctx, pg, errs = buka(b, 1366, 768, False)
         pg.evaluate("document.getElementById('cardStart').click()"); pg.wait_for_timeout(400)
