@@ -1,7 +1,7 @@
 # Uji perilaku (hal yang tidak tampak di screenshot statis).
 # Pemakaian (dari folder warbula): python uji/perilaku.py [folder-situs]
 # Mencetak satu baris per pemeriksaan: OK / GAGAL.
-import sys, os, subprocess, time
+import sys, os, subprocess, time, json
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -124,6 +124,33 @@ try:
         pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
         cek('Escape menutup lightbox', not pg.evaluate("document.getElementById('lightbox').open"))
         cek('Peta/cari/galeri: tanpa error JS', not errs, errs[:2])
+        ctx.close()
+
+        # --- Beranda + mode baca imersif (desktop) ---
+        ctx, pg, errs = buka(b, 1366, 768, False, {'warbula-last': '20', 'warbula-last-page': '20',
+                                                   'warbula-dibaca': json.dumps(list(range(3, 21))), 'warbula-stamps': '["01","02"]'})
+        cek('Beranda tampil saat dibuka (desktop)', pg.evaluate("document.documentElement.hasAttribute('data-beranda')") and pg.locator('#beranda').is_visible())
+        t = pg.locator('.br-lanjut').inner_text()
+        cek('Beranda: tombol Lanjut Membaca ke halaman terakhir', 'Lanjut Membaca' in t and ('19' in t or '20' in t), t.replace('\n', ' '))
+        kini = pg.locator('.br-bab li.kini').inner_text()
+        cek('Beranda: bab yang sedang dibaca ditandai + persen', 'Halaman ' in kini and '%' in kini, kini.replace('\n', ' '))
+        cek('Beranda: bab yang punya cap bertanda selesai', pg.locator('.br-bab li.selesai').count() >= 2, pg.locator('.br-bab li.selesai').count())
+        pg.click('.br-lanjut'); pg.wait_for_timeout(1500)
+        cek('Lanjut menutup Beranda, mode baca imersif', not pg.evaluate("document.documentElement.hasAttribute('data-beranda')") and pg.evaluate("document.documentElement.dataset.layar") == 'baca' and not pg.locator('.topbar').is_visible() or pg.evaluate("document.querySelector('.topbar').getBoundingClientRect().bottom") <= 0)
+        cek('Lanjut membuka halaman 20', '20' in pg.evaluate("[...document.querySelectorAll('#book .page-number')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.left>=0&&r.right<=innerWidth}).map(e=>e.textContent).join(',')"))
+        pg.click('#bukaAlat'); pg.wait_for_timeout(400)
+        cek('Tombol Alat memunculkan bilah atas', pg.evaluate("document.querySelector('.topbar').getBoundingClientRect().top") >= 0)
+        pg.click('.topbar .brand'); pg.wait_for_timeout(500)
+        cek('Merek WARBULA kembali ke Beranda', pg.evaluate("document.documentElement.hasAttribute('data-beranda')"))
+        pg.evaluate("document.querySelector('.br-bab button[data-page]:not([data-page=\"1\"])') && [...document.querySelectorAll('.br-bab li')].find(l=>l.textContent.includes('Benteng')).querySelector('button').click()"); pg.wait_for_timeout(1500)
+        cek('Klik bab Benteng di Daftar Bab membuka babnya', 'Bab 04' in pg.locator('#pageStatus').inner_text(), pg.locator('#pageStatus').inner_text())
+        pg.evaluate("window.__beranda.buka()"); pg.wait_for_timeout(300)
+        pg.click('.br-nav [data-klik="galleryButton"]'); pg.wait_for_timeout(400)
+        cek('Navigasi Galeri di Beranda membuka galeri', pg.evaluate("document.getElementById('galleryDialog').open"))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
+        pg.click('.br-ikon [data-klik="nightButton"]'); pg.wait_for_timeout(300)
+        cek('Tombol malam di panel Beranda menyalakan mode malam', pg.evaluate("document.documentElement.hasAttribute('data-malam')"))
+        cek('Beranda: tanpa error JS', not errs, errs[:2])
         ctx.close()
 
         # --- Kartu Hafalan ---

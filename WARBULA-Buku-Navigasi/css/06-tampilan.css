@@ -344,3 +344,399 @@ html[data-alat] #bukaAlat {
 html[data-malam] #bukaAlat {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* ===================== Beranda (desktop + tablet mendatar) =====================
+   Mockup pemilik: ilustrasi selebar layar + panel Daftar Bab di kanan. Lihat js/beranda.js.
+   Tampil bila <html data-beranda>; buku tetap ada di bawahnya (tidak disembunyikan, agar ukuran flipbook tetap benar). */
+#beranda {
+  display: none;
+}
+html[data-beranda]:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar']) #beranda {
+  display: grid;
+  grid-template-columns: 1fr var(--lebar-panel, 300px);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #f3eedc;
+}
+html[data-beranda][data-tampilan='tablet'] #beranda {
+  --lebar-panel: 270px;
+}
+html[data-beranda]:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar']),
+html[data-beranda]:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar']) body {
+  overflow: hidden;
+}
+html[data-beranda] :is(#bukaAlat, .day-toast, .trail-pill, #badgeToast) {
+  display: none !important;
+}
+.br-hero {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+.br-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+/* langit dibuat sedikit lebih terang agar judul terbaca */
+.br-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 45% 0;
+  z-index: 1;
+  background: linear-gradient(#f6efd9ee, #f6efd900);
+  pointer-events: none;
+}
+.br-atas {
+  position: absolute;
+  inset: 16px 18px auto 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.br-merek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.br-merek img {
+  height: 40px;
+  width: auto;
+}
+.br-pil-merek {
+  margin-left: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #1f4a3a;
+  color: #fff8e6;
+  font: 700 15px/1 Georgia, serif;
+  letter-spacing: 0.12em;
+  box-shadow: 0 4px 12px -4px #0006;
+}
+.br-nav {
+  margin: 0 auto;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fffdf2e6;
+  border: 1px solid #d8cfa8;
+  box-shadow: 0 6px 18px -10px #234b3d88;
+  backdrop-filter: blur(6px);
+}
+.br-nav button {
+  border: 0;
+  background: none;
+  padding: 9px 18px;
+  min-height: 38px;
+  border-radius: 999px;
+  font: 500 14px/1 system-ui, sans-serif;
+  color: #2f4f3c;
+  cursor: pointer;
+}
+html[data-tampilan='tablet'] .br-nav button {
+  min-height: 44px;
+}
+.br-nav button:hover {
+  background: #eef0dd;
+}
+.br-nav button[aria-current='page'] {
+  background: #e6e7cf;
+  font-weight: 600;
+}
+.br-judul {
+  position: absolute;
+  z-index: 2;
+  top: clamp(70px, 13vh, 130px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #1f4a3a;
+  pointer-events: none;
+}
+.br-judul h1 {
+  margin: 0;
+  font: 700 clamp(40px, 6.4vw, 92px) / 1.02 Georgia, 'Times New Roman', serif;
+  text-shadow: 0 2px 0 #fff8e6aa;
+}
+.br-judul h1 span::before,
+.br-judul h1 span::after {
+  content: '\2766';
+  font-size: 0.42em;
+  color: #6c8a4e;
+  vertical-align: middle;
+  margin: 0 0.35em;
+}
+.br-judul p {
+  margin: 10px 0 0;
+  font: italic 400 clamp(16px, 1.5vw, 22px) / 1.2 Georgia, serif;
+  color: #2f4a3c;
+}
+.br-titik {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.br-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.br-spot i {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 6px #ffffff55,
+    0 0 18px 6px #fff8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .br-spot i {
+    animation: brDenyut 2.4s ease-in-out infinite;
+  }
+  @keyframes brDenyut {
+    50% {
+      box-shadow:
+        0 0 0 11px #ffffff22,
+        0 0 22px 8px #fff9;
+    }
+  }
+}
+.br-spot span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #1f4a3a;
+  color: #fff8e6;
+  font: 600 13px/1 Georgia, serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.br-spot:hover span,
+.br-spot:focus-visible span,
+html[data-tampilan='tablet'] .br-spot span {
+  opacity: 1;
+}
+/* panel kanan */
+.br-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 18px 18px;
+  background:
+    linear-gradient(#fbf4dfee, #f1e6c6ee),
+    url('../assets/paper-botanical-texture.jpg') center / cover;
+  border-left: 1px solid #d8c79a;
+  box-shadow: -8px 0 24px -16px #0006;
+  color: #1f4a3a;
+}
+.br-ikon {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.br-ikon button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d8c288;
+  background: linear-gradient(150deg, #fffaf0, #f0e3bd);
+  color: #1f4a3a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px -2px #0004;
+}
+.br-ikon svg,
+.br-lanjut svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.br-panel h2 {
+  margin: 20px 0 10px;
+  text-align: center;
+  font: 700 24px/1.1 Georgia, serif;
+}
+.br-bab {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+}
+.br-bab li {
+  position: relative;
+}
+/* garis vertikal + titik kemajuan */
+.br-bab li::before {
+  content: '';
+  position: absolute;
+  left: 51px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #b9c2a2;
+}
+.br-bab li:first-child::before {
+  top: 50%;
+}
+.br-bab li:last-child::before {
+  bottom: 50%;
+}
+.br-bab button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  column-gap: 30px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 6px 4px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.br-bab button:hover {
+  background: #ffffff66;
+}
+.br-bab button::after {
+  content: '';
+  position: absolute;
+  left: 46px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #f6efd9;
+  border: 2px solid #8fa07a;
+  box-sizing: border-box;
+}
+.br-bab li.mulai button::after {
+  background: linear-gradient(90deg, #4f7a3a 50%, #f6efd9 50%);
+}
+.br-bab li.selesai button::after {
+  background: #4f7a3a;
+  border-color: #4f7a3a;
+}
+.br-bab li.kini button::after {
+  left: 42px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background: #f6efd9;
+  border: 5px solid #1f4a3a;
+  box-shadow: 0 0 0 3px #1f4a3a33;
+}
+.br-bab b {
+  grid-row: 1 / span 2;
+  font: 600 19px/1 Georgia, serif;
+  text-align: right;
+  color: #6d7d63;
+}
+.br-bab li.kini b,
+.br-bab li.selesai b {
+  color: #1f4a3a;
+  font-weight: 700;
+}
+.br-nama {
+  font: 500 13.5px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.br-bab small {
+  grid-column: 2;
+  font: 600 11.5px/1.2 system-ui, sans-serif;
+  color: #4f7a3a;
+}
+.br-lanjut {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 16px 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(#2b5e49, #1f4a3a);
+  color: #fff8e6;
+  font: 700 16px/1.15 Georgia, serif;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px #1f4a3acc;
+}
+.br-lanjut small {
+  display: block;
+  font: 500 12px/1.2 system-ui, sans-serif;
+  opacity: 0.85;
+}
+.br-lanjut svg {
+  width: 26px;
+  height: 26px;
+}
+:is(.br-nav button, .br-ikon button, .br-bab button, .br-lanjut, .br-spot):focus-visible {
+  outline: 3px solid #d9a427;
+  outline-offset: 2px;
+}
+/* mode malam: panel dan judul ikut gelap, ilustrasi diredupkan */
+html[data-malam] .br-art {
+  filter: brightness(0.62) saturate(0.85);
+}
+html[data-malam] .br-hero::before {
+  background: linear-gradient(#141a16cc, #141a1600);
+}
+html[data-malam] .br-judul {
+  color: #f3e6c4;
+}
+html[data-malam] .br-judul h1 {
+  text-shadow: 0 2px 8px #000a;
+}
+html[data-malam] .br-judul p {
+  color: #e6dcc0;
+}
+html[data-malam] .br-panel {
+  background: #1b231e;
+  border-left-color: #33402f;
+  color: #efe4c6;
+}
+html[data-malam] .br-bab b {
+  color: #b9b49d;
+}
+html[data-malam] .br-bab li.kini b,
+html[data-malam] .br-bab li.selesai b {
+  color: #f3e6c4;
+}
+html[data-malam] .br-bab button::after {
+  background: #1b231e;
+}
+html[data-malam] .br-bab li.kini button::after {
+  border-color: #e2bd6f;
+}

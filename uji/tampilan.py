@@ -18,7 +18,7 @@ JS = r"""() => {
   // tombol yang tertimpa elemen lain (cek titik tengah)
   const blocked = [];
   document.querySelectorAll('button, a, input[type=range]').forEach(b => {
-    const r = R(b); if (!r || b.closest('dialog:not([open])') || b.closest('[hidden]')) return;
+    const r = R(b); if (!r || b.closest('dialog:not([open])') || b.closest('[hidden]') || b.closest('[inert]')) return;
     if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return;
     const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y);
     if (t && !b.contains(t) && !t.contains(b) && !t.closest('#book')) blocked.push((b.id || b.className || b.textContent).toString().trim().slice(0, 24) + ' <- ' + (t.id || t.className || t.tagName).toString().slice(0, 24));

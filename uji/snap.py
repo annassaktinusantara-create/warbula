@@ -44,6 +44,10 @@ with sync_playwright() as p:
         page.goto(url)
         page.wait_for_selector('#book .book-page', state='attached')
         page.add_style_tag(content=NOANIM)
+        # desktop/tablet mendatar selalu dibuka di Beranda; untuk halaman selain sampul, tutup Beranda
+        # agar yang dipotret adalah halaman bukunya
+        if i != 0:
+            page.evaluate("window.__beranda && window.__beranda.tutup()")
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(1500)
         page.screenshot(path=os.path.join(folder, '%02d.png' % i))
