@@ -631,11 +631,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 107 (dasar tiga tampilan, lanjutan WIP sesi 105): <html data-tampilan="hp|tablet|desktop" data-orientasi="tegak|mendatar"> diatur skrip kecil di <head> (hp: lebar <=600 atau layar sentuh dengan sisi pendek <=500; tablet: layar sentuh lain atau jendela <900; desktop: sisanya); window.tampilan(). css/06-tampilan.css hanya berlaku untuk tablet/desktop. Tablet tegak: satu halaman besar (768x1024: 349 -> 542 px lebar halaman), dok dua baris, footer disembunyikan. Tablet: tombol header dan dok >=44 px, petunjuk keyboard dan panah samping disembunyikan. Tablet mendatar + desktop: pil Istilah hari ini pindah ke bilah atas (sebelumnya menimpa tombol Beranda/Bagikan). Desktop tinggi >=900: main 1440 px dan batas halaman flipbook dinaikkan (maxWidth 640/maxHeight 867 untuk non-HP), 1920x1080: 510 -> 613 px. HP terbukti tidak berubah (0/216 screenshot beda dari patokan sebelum WIP). Alat uji/tampilan.py: 11 ukuran (HP, HP mendatar, 5 tablet, 3 desktop, jendela sempit) mengukur jumlah/lebar halaman, gulir, tombol tertimpa, tombol <40 px. Rencana tampilan berikutnya (disetujui pemilik): bilah atas HP berornamen + pil Daftar Bab; mode baca desktop mengisi layar dengan navigasi di dalam buku; Beranda bergambar lebar + panel Daftar Bab; tablet tegak dengan laci. Cache: menu-139.
 
+- Sesi 108 (mockup pemilik: bilah atas HP): HP tegak mendapat bilah atas baru di css/06-tampilan.css: hijau tua dengan ornamen sulur emas tipis di dua pojok (SVG data URI di .topbar::before), merek WARBULA / WARISAN BUDAYA LOKAL ber-huruf serif, lalu kanan berurutan: pil "Daftar Bab" (tombol #openContents yang sama, kini dengan label dan ikon bambu yang disisipkan tampilan-hp.js), Tandai halaman (#bookmark), Mode malam (#nightButton) sebagai ikon krem tanpa kotak. Judul "Ngawi" dan tombol Tentang tidak tampil di bilah atas HP; Tentang & ekspor pindah ke laci Lainnya (11 alat). Diukur 360/390/412 px: tanpa gulir samping, semua muat; ukuran halaman buku tetap 374x506 di 390x844. Tampilan tablet/desktop dan HP mendatar tidak berubah. Perilaku 36/36. Cache: menu-140.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-139). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-140). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

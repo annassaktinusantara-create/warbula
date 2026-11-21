@@ -36,12 +36,12 @@ try:
 
         # --- HP ---
         ctx, pg, errs = buka(b, 390, 844, True)
-        cek('HP: tombol Tentang di header dibuat sekali', pg.locator('#aboutHeader').count() == 1)
+        cek('HP: bilah atas berisi pil Daftar Bab', pg.locator('#openContents .dbab-label').count() == 1 and pg.locator('#openContents').is_visible())
         cek('HP: pil sampul tampil, teks Mulai', pg.locator('#cvPill strong').inner_text() == 'Mulai Menjelajah')
         cek('HP: body.on-cover di sampul', pg.evaluate("document.body.classList.contains('on-cover')"))
         pg.click('#tabMore'); pg.wait_for_timeout(200)
         n = pg.locator('#moreSheet button').count()
-        cek('HP: laci Lainnya berisi 10 alat', n == 10, n)
+        cek('HP: laci Lainnya berisi 11 alat (termasuk Tentang)', n == 11, n)
         cek('HP: laci terbuka', pg.evaluate("!document.getElementById('moreSheet').hidden"))
         pg.keyboard.press('Escape')
         # ke halaman 6 lewat tombol Mulai lalu Lanjut

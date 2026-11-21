@@ -194,7 +194,8 @@
     ['savedPage', 'Halaman tersimpan', 'saved'],
     ['nightButton', 'Mode malam', 'night'],
     ['listenButton', 'Dengarkan', 'listen'],
-    ['bookmark', 'Tandai halaman', 'saved']
+    ['bookmark', 'Tandai halaman', 'saved'],
+    ['openAbout', 'Tentang & ekspor', 'about']
   ];
   function fill() {
     const sh = document.getElementById('moreSheet'),
@@ -239,6 +240,13 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h9a6.5 6.5 0 0 1 6.5 6.5v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z"/><path d="M12 11.5v5M12 7.8h.01"/></svg>';
     b.onclick = () => oa.click();
     act.insertBefore(b, oc);
+    // pil "Daftar Bab" untuk bilah atas HP (label + ikon bambu; disembunyikan CSS di tampilan lain)
+    if (!oc.querySelector('.dbab-label')) {
+      oc.insertAdjacentHTML(
+        'beforeend',
+        '<span class="dbab-label">Daftar Bab</span><svg class="dbab-ic" viewBox="0 0 20 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v20M6 8h4M6 15h4"/><path d="M8.5 10c2.5-3 6-4 9-3-2 3-5.5 4-9 3zM8.5 18c2-2 5-2.5 7.5-1.5-2 2-4.5 2.5-7.5 1.5z" fill="currentColor" fill-opacity=".35"/></svg>'
+      );
+    }
   }
   saatSiap(mk);
 })();
