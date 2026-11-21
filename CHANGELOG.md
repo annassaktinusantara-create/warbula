@@ -639,11 +639,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 111 (tablet tegak): Beranda dan mode baca imersif kini juga berlaku untuk tablet tegak (semua tablet + desktop; HP tidak). Beranda tegak bertumpuk: ilustrasi di atas (judul dinaikkan, potongan 50% 58% agar benteng, sungai, dan peta terlihat), panel kertas di bawah dengan sudut membulat, ikon alat, Daftar Bab dua kolom, tombol Mulai/Lanjut. Mode baca tegak: satu halaman 559x757 (lebar #book dijaga < 560 px agar flipbook tetap satu halaman), tanpa bilah alat (tombol "Alat" 44 px), buku + status di tengah layar secara vertikal. Diukur 768x1024, 820x1180, jendela 800x900: tanpa gulir. Perilaku 48/48; HP terbukti tidak berubah (0/216). Cache: menu-145.
 
+- Sesi 112 (uji akhir + build): build satu file 3,69 MB (18 skrip) diuji langsung di HP 390x844, tablet tegak 768x1024, tablet mendatar 1024x768, desktop 1366x768: tanpa error JS, tanpa rujukan file luar; Beranda tampil di tablet/desktop, tidak di HP. Perbaikan: titik interaktif Beranda meleset di build satu file karena cover.png dikecilkan ke 825x1100; koordinat kini diskalakan terhadap ukuran asli 1086x1448 (posisi build = situs). Belum diterbitkan sebagai artifact. Cache: menu-146.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-145). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-146). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

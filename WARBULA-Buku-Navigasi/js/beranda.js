@@ -113,9 +113,10 @@ saatSiap(app => {
       pos = getComputedStyle(art).objectPosition.split(' ').map(v => parseFloat(v) / 100);
     const ox = (W - iw * s) * pos[0],
       oy = (H - ih * s) * pos[1];
+    const k = iw / 1086; // koordinat TITIK mengacu ke cover.png asli 1086x1448; build satu file mengecilkannya
     B.querySelectorAll('.br-spot').forEach(b => {
-      const x = ox + +b.dataset.x * s,
-        y = oy + +b.dataset.y * s;
+      const x = ox + +b.dataset.x * k * s,
+        y = oy + +b.dataset.y * k * s;
       b.style.left = x + 'px';
       b.style.top = y + 'px';
       b.hidden = x < 24 || y < 24 || x > W - 24 || y > H - 24; // titik yang terpotong layar tidak ditampilkan
