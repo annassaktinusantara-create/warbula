@@ -245,3 +245,102 @@ html[data-tampilan='hp'][data-orientasi='tegak'] #bookmark {
     width: 30px !important;
   }
 }
+
+/* ===================== Mode baca imersif (desktop + tablet mendatar) =====================
+   Mockup pemilik: buku mengisi layar, navigasi ada di dalam buku. Lihat js/tampilan-imersif.js.
+   [data-layar='baca'] = buku sedang dibaca (bukan sampul); [data-alat] = lapisan alat dimunculkan. */
+#bukaAlat {
+  display: none;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] {
+  /* dibatasi tinggi layar DAN lebar layar (rasio dua halaman 1,4769), agar wadah = ukuran halaman */
+  --tinggi-buku: min(867px, calc(100vh - 64px), calc((100vw - 120px) / 1.4769));
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
+  :is(#tabRail, footer, .day-toast) {
+  display: none !important;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] main {
+  max-width: none !important;
+  padding-top: 12px !important;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] .book {
+  height: var(--tinggi-buku) !important;
+  min-height: 0 !important;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] #book {
+  max-width: calc(var(--tinggi-buku) * 1.4769) !important;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] .book-scene {
+  max-width: calc(var(--tinggi-buku) * 1.4769 + 110px) !important;
+}
+/* status halaman + slider: satu baris tipis di bawah buku */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] .reader-controls {
+  margin-top: 6px !important;
+}
+/* bilah atas dan dok: tersembunyi, muncul sebagai lapisan saat [data-alat] */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] .topbar {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  transform: translateY(-110%);
+  transition: transform 0.22s ease;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'][data-alat] .topbar {
+  transform: none;
+  box-shadow: 0 6px 24px #0005;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] .reader-tools {
+  position: fixed !important;
+  left: 50%;
+  bottom: 14px;
+  z-index: 70;
+  transform: translate(-50%, 160%);
+  transition: transform 0.22s ease;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'][data-alat] .reader-tools {
+  transform: translate(-50%, 0);
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] .reader-tools .reading-hint {
+  display: none !important;
+}
+/* tombol "Alat" di pojok kanan atas */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca'] #bukaAlat {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 71;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1px solid #cfd8bb;
+  background: linear-gradient(#fffdf4, #f1f2e0);
+  box-shadow: 0 4px 14px -6px #234b3d66;
+  color: #234b3d;
+  font: 600 13px/1 Georgia, serif;
+  cursor: pointer;
+}
+html[data-tampilan='tablet'][data-layar='baca'] #bukaAlat {
+  min-height: 44px;
+}
+#bukaAlat svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+html[data-alat] #bukaAlat {
+  background: #234b3d;
+  color: #fff8e6;
+  border-color: #234b3d;
+}
+html[data-malam] #bukaAlat {
+  filter: invert(1) hue-rotate(180deg);
+}

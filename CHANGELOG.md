@@ -633,11 +633,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 108 (mockup pemilik: bilah atas HP): HP tegak mendapat bilah atas baru di css/06-tampilan.css: hijau tua dengan ornamen sulur emas tipis di dua pojok (SVG data URI di .topbar::before), merek WARBULA / WARISAN BUDAYA LOKAL ber-huruf serif, lalu kanan berurutan: pil "Daftar Bab" (tombol #openContents yang sama, kini dengan label dan ikon bambu yang disisipkan tampilan-hp.js), Tandai halaman (#bookmark), Mode malam (#nightButton) sebagai ikon krem tanpa kotak. Judul "Ngawi" dan tombol Tentang tidak tampil di bilah atas HP; Tentang & ekspor pindah ke laci Lainnya (11 alat). Diukur 360/390/412 px: tanpa gulir samping, semua muat; ukuran halaman buku tetap 374x506 di 390x844. Tampilan tablet/desktop dan HP mendatar tidak berubah. Perilaku 36/36. Cache: menu-140.
 
+- Sesi 109 (mockup pemilik: mode baca desktop): js/tampilan-imersif.js + bagian "Mode baca imersif" di css/06-tampilan.css, berlaku untuk desktop dan tablet mendatar. <html data-layar="sampul|baca"> mengikuti halaman (sampul = halaman 0). Saat baca: bilah atas, tab bab, dok alat, footer, pil Istilah disembunyikan; buku mengisi layar (tinggi = min(867, layar-64, (lebar-120)/1,4769)); status + slider tetap tipis di bawah buku; navigasi Kembali | Menu | Lanjut sudah ada di kaki halaman. Tombol "Alat" di pojok kanan atas (dan kursor di tepi atas pada desktop) memunculkan bilah atas + dok sebagai lapisan (<html data-alat>); klik di luar atau Esc menutup. Ukuran halaman: 1366x768 399x540 -> 520x704; 1280x720 -> 484x656; 1920x1080 640x867; tablet 1024x768 -> 452x612, 1180x820 530x718, 1366x1024 623x844; tanpa gulir, tanpa tombol tertimpa. Sampul tetap tampilan lama (akan diganti Beranda). HP dan tablet tegak terbukti tidak berubah (0/216 screenshot beda dari commit sebelumnya). Perilaku 36/36. Belum: satu pil navigasi di tengah bentangan + garis bambu seperti mockup (sekarang tiap halaman punya pil sendiri). Cache: menu-141.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-140). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-141). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
