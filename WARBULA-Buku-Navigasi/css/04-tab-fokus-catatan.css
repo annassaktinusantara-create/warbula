@@ -1,0 +1,937 @@
+/* 04-tab-fokus-catatan.css — Sesi 64-86: tab pembatas bab, mode fokus, rel bab, istilah hari ini, dok alat, buku catatan.
+   File css/ dimuat berurutan (01..05); aturan yang belakangan menimpa yang lebih awal. */
+/* Sesi 64: Tab Pembatas Bab */
+.tab-rail {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  align-items: flex-end;
+  max-width: 760px;
+  margin: 0 auto -2px;
+  padding: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 3;
+  min-height: 36px;
+}
+.tab-rail::-webkit-scrollbar {
+  display: none;
+}
+.bab-tab {
+  --tc: #2f5d4b;
+  --tt: #fffaf0;
+  flex: 1 1 0;
+  min-width: 30px;
+  max-width: 56px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(#fffaf0aa, #0000 70%), var(--tc);
+  color: var(--tt);
+  font:
+    700 12px/1 Georgia,
+    serif;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  opacity: 0.72;
+  box-shadow:
+    inset 0 -3px 4px #0003,
+    0 -1px 0 #fff4 inset;
+  transition:
+    height 0.22s,
+    opacity 0.2s,
+    transform 0.2s,
+    max-width 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  scroll-snap-align: center;
+}
+.bab-tab[data-g='1'] {
+  --tc: #b0822f;
+}
+.bab-tab[data-g='2'] {
+  --tc: #a4553a;
+}
+.bab-tab[data-g='3'] {
+  --tc: #3c6a78;
+}
+.bab-tab span {
+  display: none;
+  font:
+    600 12px/1 system-ui,
+    sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bab-tab:hover,
+.bab-tab:focus-visible {
+  opacity: 1;
+  height: 34px;
+}
+.bab-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.bab-tab.on {
+  opacity: 1;
+  height: 38px;
+  box-shadow:
+    inset 0 -3px 0 #fffaf0,
+    0 -2px 6px #0002;
+  font-size: 13px;
+}
+@media (min-width: 760px) {
+  .tab-rail {
+    max-width: min(1020px, calc((100vh - 228px) * 1.4769 + 100px));
+  }
+  .bab-tab.on {
+    max-width: 200px;
+    flex-grow: 3;
+    padding: 0 10px;
+  }
+  .bab-tab.on span {
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+  .tab-rail {
+    justify-content: flex-start;
+    scroll-snap-type: x proximity;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bab-tab {
+    transition: none;
+  }
+}
+/* Sesi 65: tanda bab sudah dijelajahi + tab Glosarium/Pustaka */
+.bab-tab {
+  position: relative;
+}
+.bab-tab.done::after {
+  content: '✓';
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font: 700 8px/1 system-ui;
+  color: #fffaf0;
+  background: #0000003d;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  display: grid;
+  place-items: center;
+}
+.bab-tab.done.on::after {
+  right: 5px;
+}
+.bab-tab.extra {
+  --tc: #6b6455;
+  margin-left: 5px;
+}
+.bab-tab.extra b {
+  font-style: italic;
+}
+@media (max-width: 600px) {
+  .bab-tab.extra {
+    margin-left: 3px;
+  }
+}
+/* Sesi 66: garis kemajuan baca per tab */
+.bab-tab::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  height: 3px;
+  width: calc(var(--rd, 0%) * 0.84);
+  max-width: calc(100% - 8px);
+  border-radius: 2px;
+  background: #fffaf0;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.bab-tab.extra::before {
+  display: none;
+}
+/* Sesi 67: tab bab berikutnya berdenyut di halaman terakhir bab */
+.bab-tab.nudge {
+  opacity: 1;
+  height: 34px;
+  animation: tabNudge 1.8s ease-in-out infinite;
+}
+@keyframes tabNudge {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 -3px 4px #0003,
+      0 0 0 0 #e3b94f00;
+  }
+  50% {
+    box-shadow:
+      inset 0 -3px 4px #0003,
+      0 0 0 3px #e3b94fcc;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bab-tab.nudge {
+    animation: none;
+    box-shadow:
+      inset 0 -3px 4px #0003,
+      0 0 0 2px #e3b94f;
+  }
+}
+/* Sesi 70 */
+.kbd-hint {
+  display: none;
+}
+@media (hover: hover) and (min-width: 900px) {
+  .kbd-hint {
+    display: inline;
+  }
+}
+/* Sesi 73: kartu Istilah hari ini ringkas di layar pendek */
+@media (max-height: 700px) {
+  .day-toast {
+    padding: 8px 12px;
+  }
+  .day-toast .dt-def {
+    -webkit-line-clamp: 2;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .day-toast strong {
+    font-size: 17px;
+  }
+  .day-toast .dt-act {
+    margin-top: 5px;
+  }
+  .day-toast button {
+    min-height: 34px;
+    font-size: 12px;
+    padding: 0 12px;
+  }
+}
+@media (max-height: 480px) {
+  .day-toast {
+    left: auto;
+    right: 12px;
+    transform: none;
+    width: min(300px, calc(100vw - 24px));
+    bottom: 8px;
+  }
+  .day-toast .dt-def,
+  .day-toast .dt-top b {
+    display: none;
+  }
+  .day-toast .dt-act {
+    margin-top: 4px;
+  }
+}
+/* Sesi 74: Mode Fokus Baca */
+#focusButton svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -2px;
+}
+.fokus-pill {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translate(-50%, -14px);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 20px);
+  padding: 5px 6px 5px 14px;
+  background: #193e32ee;
+  color: #fff8e8;
+  border: 1px solid #d5c39366;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px #0003;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  font:
+    12px/1.2 Georgia,
+    serif;
+}
+.fokus-pill.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.fokus-pill:focus-within {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.fp-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 46vw;
+  letter-spacing: 0.2px;
+}
+.fokus-pill button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid #e2bd6f;
+  border-radius: 999px;
+  background: #e8cf93;
+  color: #193e32;
+  font:
+    bold 12px Georgia,
+    serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fokus-pill kbd {
+  font:
+    10px Georgia,
+    serif;
+  opacity: 0.65;
+  margin-left: 4px;
+}
+@media (hover: none) {
+  .fokus-pill kbd {
+    display: none;
+  }
+}
+body.fokus .topbar,
+body.fokus .tab-rail,
+body.fokus .reader-tools,
+body.fokus footer,
+body.fokus .kbd-hint {
+  display: none !important;
+}
+body.fokus main {
+  padding-top: max(14px, env(safe-area-inset-top, 0px));
+}
+@media (min-width: 601px) and (min-height: 521px) {
+  body.fokus #book {
+    max-width: min(1060px, calc((100vh - 104px) * 1.4769)) !important;
+  }
+  body.fokus .book-scene {
+    max-width: min(1060px, calc((100vh - 104px) * 1.4769 + 100px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fokus-pill {
+    transition: none;
+  }
+}
+body.fokus main {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (max-height: 520px) {
+  body.fokus main {
+    justify-content: flex-start;
+  }
+}
+body.fokus main > .book-scene,
+body.fokus main > .reader-controls {
+  width: 100%;
+}
+/* Sesi 75: Rel Bab di Mode Fokus */
+.rel-bab {
+  display: none;
+}
+body.fokus .rel-bab {
+  position: fixed;
+  left: max(8px, env(safe-area-inset-left, 0px));
+  right: max(8px, env(safe-area-inset-right, 0px));
+  bottom: max(2px, env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  gap: 3px;
+  height: 22px;
+}
+.rb-seg {
+  flex: 1 1 0;
+  min-width: 3px;
+  position: relative;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rb-seg::before,
+.rb-seg i {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  height: 4px;
+  border-radius: 3px;
+  transition:
+    height 0.2s,
+    width 0.3s;
+}
+.rb-seg::before {
+  right: 0;
+  background: #193e3238;
+}
+.rb-seg i {
+  background: #b88a2e;
+}
+.rb-seg.on::before {
+  height: 8px;
+  background: #193e3260;
+}
+.rb-seg.on i {
+  height: 8px;
+  background: #e2bd6f;
+  box-shadow: 0 0 0 1px #8a6a2a88;
+}
+.rb-seg:hover::before {
+  background: #193e3270;
+}
+.rb-seg:focus-visible {
+  outline: 2px solid #193e32;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+.fp-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+.fp-sisa {
+  font-size: 11px;
+  color: #e8cf93;
+  white-space: nowrap;
+}
+.fp-sisa:empty {
+  display: none;
+}
+body.fokus main {
+  padding-bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 22px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-seg::before,
+  .rb-seg i {
+    transition: none;
+  }
+}
+/* Sesi 76: balon scrub Rel Bab */
+body.fokus .rel-bab {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rb-tip {
+  display: none;
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  max-width: 88vw;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #193e32;
+  color: #f6e7bd;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 14px #0004;
+  pointer-events: none;
+}
+.rb-seg.rb-pick::before {
+  height: 12px;
+  background: #193e32aa;
+}
+/* Sesi 80: Intip Bab (kartu pratinjau di atas Rel Bab) */
+.rb-peek {
+  display: none;
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  width: min(264px, calc(100vw - 20px));
+  gap: 10px;
+  align-items: stretch;
+  padding: 8px;
+  border-radius: 12px;
+  background: #193e32;
+  color: #f6e7bd;
+  box-shadow: 0 8px 24px #0005;
+  pointer-events: none;
+  z-index: 2;
+}
+.rb-peek img {
+  flex: 0 0 62px;
+  width: 62px;
+  height: auto;
+  min-height: 62px;
+  max-height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e2bd6f66;
+}
+.rb-peek div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  justify-content: center;
+}
+.rb-peek b {
+  font-size: 13px;
+  line-height: 1.2;
+  color: #fff3cf;
+  white-space: pre-line;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.rb-peek span {
+  font-size: 11px;
+  line-height: 1.3;
+  color: #f6e7bdd9;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rb-peek em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #e2bd6f;
+  letter-spacing: 0.02em;
+}
+@media (max-height: 480px) {
+  .rb-peek {
+    width: 236px;
+  }
+  .rb-peek span {
+    -webkit-line-clamp: 2;
+  }
+}
+/* Sesi 81: di Mode Fokus kartu Istilah hari ini naik di atas Rel Bab dan memudar sendiri setelah 6 detik */
+body.fokus .day-toast {
+  bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  animation: dtFokus 6.4s ease forwards;
+}
+@keyframes dtFokus {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  92% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.fokus .day-toast {
+    animation: dtFokusR 6s steps(1) forwards;
+  }
+  @keyframes dtFokusR {
+    0% {
+      opacity: 1;
+    }
+    99% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+}
+/* Sesi 82: tombol Getar di pil Fokus */
+.fp-getar {
+  margin-right: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  border: 1px solid #e2bd6f77;
+  background: transparent;
+  color: #f6e7bd;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fp-getar[aria-pressed='false'] {
+  opacity: 0.65;
+}
+.fp-getar:focus-visible {
+  outline: 2px solid #e2bd6f;
+  outline-offset: 2px;
+}
+/* Sesi 83: Istilah hari ini jadi pil ringkas yang tidak menutupi sampul/tombol; ketuk untuk membuka kartu penuh */
+.day-toast.dt-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  max-width: calc(100vw - 24px);
+  padding: 7px 12px 7px 11px;
+  border-radius: 24px;
+  border-left-width: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #0003;
+}
+.day-toast.dt-mini .dt-def,
+.day-toast.dt-mini .dt-act,
+.day-toast.dt-mini .dt-top b {
+  display: none;
+}
+.day-toast.dt-mini .dt-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.day-toast.dt-mini .dt-top span::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #d9a427;
+  vertical-align: 1px;
+}
+.day-toast.dt-mini strong {
+  margin: 0;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.day-toast.dt-mini::after {
+  content: '›';
+  font-size: 20px;
+  line-height: 1;
+  color: #9a4a00;
+}
+.day-toast.dt-mini:focus-visible {
+  outline: 3px solid #d9a427;
+  outline-offset: 2px;
+}
+@media (min-width: 900px) and (min-height: 481px) {
+  .day-toast.dt-mini {
+    left: 16px;
+    bottom: 56px;
+    transform: none;
+  }
+}
+@media (max-width: 360px) {
+  .day-toast.dt-mini .dt-top span {
+    display: none;
+  }
+}
+/* Sesi 84: alat baca di HP jadi kisi 4x2 yang rapi (tidak ada tombol yatim), label lebih besar, sentuhan kartu halus */
+@media (max-width: 600px) {
+  .tool-buttons {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+  }
+  .tool-buttons button {
+    font-size: 11px !important;
+    min-height: 52px !important;
+    padding: 7px 3px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(#fbfbef, #eef1de) !important;
+    border: 1px solid #cfd8bb !important;
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 2px 6px #234b3d14 !important;
+    color: #234b3d !important;
+  }
+  .tool-buttons button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px #234b3d22 !important;
+  }
+  .tool-buttons button svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+}
+/* Sesi 84: pil Istilah hari ini memudar sendiri setelah 8 detik agar tidak menutupi alat baca */
+@keyframes dtMiniFade {
+  0%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.day-toast.dt-mini {
+  animation: dtMiniFade 8s ease forwards;
+}
+/* Sesi 85: Dok alat desktop — satu baris pil melayang (tanpa tombol yatim), Fokus + Layar penuh dipisah garis tipis, petunjuk keyboard di bawahnya */
+@media (min-width: 601px) {
+  .reader-tools {
+    flex-direction: column;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+  }
+  .reader-tools .tool-buttons {
+    flex-wrap: nowrap;
+    gap: 2px;
+    width: max-content;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 999px;
+    background: linear-gradient(#fffdf4, #f1f2e0);
+    border: 1px solid #cfd8bb;
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 8px 20px -10px #234b3d55;
+  }
+  .reader-tools .tool-buttons button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 13px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: #2f4f3c;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+  .reader-tools .tool-buttons button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .reader-tools .tool-buttons button:hover {
+    background: #e3eacb;
+  }
+  .reader-tools .tool-buttons button:active {
+    background: #d3deb5;
+  }
+  .reader-tools .tool-buttons #focusButton {
+    margin-left: 6px;
+    position: relative;
+  }
+  .reader-tools .tool-buttons #focusButton:before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 9px;
+    bottom: 9px;
+    width: 1px;
+    background: #b9c4a2;
+  }
+  .reader-tools .reading-hint {
+    order: 2;
+    text-align: center;
+    font-size: 10.5px;
+    color: #8a927c;
+  }
+}
+/* Sesi 85b: dok sampul — Peta halaman di KIRI, tombol Mulai (kompas/play) di KANAN, keduanya sama tinggi 46px dan sejajar tengah */
+#book .page-content .cover-author .cv-side {
+  order: -1;
+  justify-self: end;
+  margin-top: 0;
+  height: 46px;
+  padding: 0 12px 0 6px;
+  gap: 6px;
+  border-width: 1.5px;
+}
+#book .page-content .cover-author .cv-start {
+  order: 2;
+  margin-top: 0;
+  justify-self: start;
+  width: 46px;
+  height: 46px;
+  border-width: 2px;
+  box-shadow:
+    0 4px 10px #1d463660,
+    0 0 0 3px #fff8e6c8;
+}
+#book .page-content .cover-author .cv-start svg {
+  width: 26px;
+  height: 26px;
+}
+#book .page-content .cover-author .cv-start::before {
+  inset: -6px;
+}
+#book .page-content .cover-author .cv-ring {
+  width: 32px;
+  height: 32px;
+}
+#book .page-content .cover-author .cv-ring svg {
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+}
+#book .page-content .cover-author .cv-side {
+  font-size: 11px;
+}
+/* Sesi 86: Buku Catatan */
+#quoteSave {
+  position: fixed;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #fffaf0;
+  color: #234b3d;
+  border: 1px solid #d9a427;
+  font:
+    600 13px Arial,
+    sans-serif;
+  box-shadow: 0 8px 24px #0006;
+  white-space: nowrap;
+  animation: qpop 0.16s ease-out;
+}
+#noteToast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 26px;
+  background: #234b3d;
+  color: #fffaf0;
+  border: 1px solid #d9a427;
+  font:
+    600 13px system-ui,
+    sans-serif;
+  box-shadow: 0 8px 24px #0006;
+}
+#noteToast[hidden] {
+  display: none;
+}
+#noteToast button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 0;
+  background: #d9a427;
+  color: #1d2b24;
+  font:
+    700 13px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+#noteDialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+}
+#noteDialog #ntHint {
+  margin: 4px 0 10px;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+#ntList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  max-height: 60dvh;
+}
+#ntList li {
+  border-left: 4px solid #d9a427;
+  background: #f6efdc;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+#ntList blockquote {
+  margin: 0;
+  font:
+    italic 15px/1.45 Georgia,
+    serif;
+}
+#ntList .nt-meta {
+  margin: 6px 0 8px;
+  font:
+    12.5px system-ui,
+    sans-serif;
+  color: #5b5a4a;
+}
+#ntList .nt-act {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#ntList .nt-act button,
+#noteDialog .nt-foot button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  font:
+    600 13.5px system-ui,
+    sans-serif;
+  cursor: pointer;
+  border: 1px solid #2f6a54;
+  background: #2f6a54;
+  color: #fff;
+}
+#ntList .nt-act .nt-del,
+#noteDialog .nt-foot button {
+  background: transparent;
+  color: #2f6a54;
+  font-weight: 500;
+}
+#noteDialog .nt-foot {
+  margin-top: 12px;
+}
+#ovNotes {
+  background: #fffaf0 !important;
+  color: #234b3d !important;
+  border-color: #d9a427 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #quoteSave {
+    animation: none;
+  }
+}

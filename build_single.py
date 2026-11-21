@@ -30,7 +30,8 @@ def inline_assets(text):
         if not os.path.isfile(p): return m.group(0)
         if p not in cache: cache[p] = data_uri(p)
         return cache[p]
-    return re.sub(r'\./(assets/[^"\')\s?]+)(?:\?[^"\')\s]*)?', repl, text)
+    # ./assets/... (HTML/JS) atau ../assets/... (file di css/)
+    return re.sub(r'\.\.?/(assets/[^"\')\s?]+)(?:\?[^"\')\s]*)?', repl, text)
 
 
 def safe_script(js):

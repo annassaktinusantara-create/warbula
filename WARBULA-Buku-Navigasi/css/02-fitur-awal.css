@@ -1,0 +1,909 @@
+/* 02-fitur-awal.css — Sesi 2-14: layar pas, kuis, peta, dengarkan, tur, cari, mode malam, bagikan, rute, sampul desktop.
+   File css/ dimuat berurutan (01..05); aturan yang belakangan menimpa yang lebih awal. */
+/* Sesi 2 — Mode Layar Pas: seluruh buku (termasuk tombol navigasi) terlihat tanpa menggulir di laptop */
+@media (min-width: 601px) {
+  #book {
+    max-width: min(1020px, calc((100vh - 228px) * 1.4769)) !important;
+  }
+  .book-scene {
+    max-width: min(1020px, calc((100vh - 228px) * 1.4769 + 100px));
+  }
+}
+@media (min-width: 601px) and (max-height: 860px) {
+  main {
+    padding-top: 14px;
+  }
+}
+/* Kicker tidak lagi tertimpa daun sudut */
+#book .page-kicker {
+  position: relative;
+  z-index: 2;
+  color: #6f7653;
+  text-shadow:
+    0 0 5px #fffaf0,
+    0 0 3px #fffaf0,
+    0 0 2px #fffaf0;
+}
+/* Tombol "Pilih bab" Pengantar tidak terpotong */
+#book .intro-page .intro-mascots {
+  height: 214px;
+}
+/* Sesi 3 — Kartu Hasil Penjelajah dan umpan balik jawaban */
+#book .quiz-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  background: #e9efd8;
+  border: 1.5px solid #a9bb8c;
+  border-radius: 14px;
+  font: inherit;
+}
+#book .quiz-score.finished {
+  background: linear-gradient(135deg, #f3e6b8, #e4edcc);
+  border-color: #d9a427;
+}
+.score-ring {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle closest-side, #fffaf0 80%, transparent 82%),
+    conic-gradient(#2f6a54 var(--pct, 0%), #d3dcbd 0);
+}
+.score-ring b {
+  font:
+    bold 26px/1 Georgia,
+    serif;
+  color: #214c32;
+}
+.score-ring span {
+  font:
+    8px/1.1 Arial,
+    sans-serif;
+  color: #5f6d52;
+  text-align: center;
+  max-width: 52px;
+}
+.score-text {
+  min-width: 0;
+}
+.score-text strong {
+  display: block;
+  font:
+    bold 17px/1.15 Georgia,
+    serif;
+  color: #214c32;
+}
+.score-text p {
+  margin: 3px 0 0;
+  font:
+    11px/1.35 Arial,
+    sans-serif;
+  color: #4a5a41;
+}
+#book .quiz-review button {
+  text-decoration: none;
+  font: bold 11px Arial;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+#book .quiz-review .is-ok button {
+  background: #dcead0;
+  color: #24523b;
+  border-color: #9dbd8a;
+}
+#book .quiz-review .is-retry button {
+  background: #f7e4c6;
+  color: #7a4d23;
+  border-color: #d9a85f;
+}
+#book .quiz-review .is-todo button {
+  background: transparent;
+  color: #6f7653;
+  border-color: #c9d1b3;
+}
+#book .quiz-option.is-correct {
+  background: #d9ecd0;
+  border-color: #2f6a54;
+  box-shadow: inset 3px 0 #2f6a54;
+}
+#book .quiz-option.is-correct > span:after {
+  content: ' ✓';
+}
+#book .quiz-option.is-wrong {
+  background: #f7e4c6;
+  border-color: #c98a3a;
+  box-shadow: inset 3px 0 #c98a3a;
+}
+#book .score-text p {
+  font:
+    11px/1.35 Arial,
+    sans-serif;
+  margin: 3px 0 0;
+}
+#book .score-text strong {
+  font:
+    bold 17px/1.15 Georgia,
+    serif;
+}
+#book .quiz-summary-intro {
+  font:
+    12px/1.4 Arial,
+    sans-serif;
+  margin: 0 0 4px;
+}
+#book .quiz-reset {
+  margin-top: 6px;
+}
+#book .quiz-privacy {
+  font:
+    9px/1.35 Arial,
+    sans-serif;
+  margin-top: 5px;
+}
+#book .quiz-review > div {
+  padding: 3px 0;
+}
+#book .quiz-score {
+  margin: 8px 0 4px;
+}
+/* Sesi 4 — Peta Jelajah: kecamatan dapat diketuk, bab terkait tertaut */
+#mapDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#mapStage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+#mapFrame {
+  position: relative;
+  width: 100%;
+}
+#mapFrame #mapImage {
+  width: 100%;
+}
+#mapPins {
+  position: absolute;
+  inset: 0;
+}
+#mapInfo {
+  flex: none;
+  min-height: 62px;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  background: #eef2de;
+  border: 1px solid #bdc6aa;
+  border-radius: 10px;
+  font:
+    13px/1.4 Georgia,
+    serif;
+  color: #31533a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+#mapInfo b {
+  font-size: 15px;
+  color: #214c32;
+}
+#mapInfo span {
+  color: #5f6d52;
+  font-size: 12px;
+}
+.map-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.map-links button {
+  background: #2f6a54;
+  color: #fff8e6;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font:
+    bold 12px Georgia,
+    serif;
+  border: 0;
+  cursor: pointer;
+}
+.map-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 9%;
+  min-width: 40px;
+  height: 7.5%;
+  min-height: 26px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+.map-spot:hover,
+.map-spot:focus-visible {
+  background: #ffffff33;
+  outline: 2px solid #fff8e6;
+}
+.map-spot.active {
+  background: #ffffff44;
+  box-shadow:
+    0 0 0 3px #fff8e6,
+    0 0 0 6px #d9a427;
+  border-radius: 12px;
+}
+.map-spot.has-chapter i {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 25%);
+  font:
+    bold 11px/1 Georgia,
+    serif;
+  font-style: normal;
+  background: #2f6a54;
+  color: #fff8e6;
+  border: 2px solid #fff8e6;
+  border-radius: 999px;
+  padding: 3px 6px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px #0006;
+}
+.map-spot.has-chapter:not(.active) {
+  animation: spotPulse 2.6s ease-in-out infinite;
+}
+@keyframes spotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #fff8e600;
+  }
+  50% {
+    box-shadow: 0 0 0 5px #fff8e655;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-spot.has-chapter:not(.active) {
+    animation: none;
+  }
+}
+/* Sesi 5 — Dengarkan: tombol baca otomatis di bilah atas */
+#listenButton.on {
+  background: #d9a427;
+  border-color: #fff8e6;
+}
+#listenButton.on svg {
+  stroke: #1c3b30;
+  animation: listenPulse 1.2s ease-in-out infinite;
+}
+@keyframes listenPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #listenButton.on svg {
+    animation: none;
+  }
+}
+#listenButton[hidden] {
+  display: none;
+}
+/* Sesi 6 — Tur Terpandu di Peta Jelajah */
+#mapRoute {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#mapRoute.on {
+  opacity: 1;
+}
+#mapRoute polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+#mapRoute .route-all {
+  stroke: #fff8e6;
+  stroke-width: 3px;
+  stroke-dasharray: 2 8;
+  opacity: 0.85;
+}
+#mapRoute .route-done {
+  stroke: #fffdf0;
+  stroke-width: 5px;
+  filter: drop-shadow(0 0 3px #123a2cdd);
+}
+.tour-start {
+  background: #d9a427;
+  color: #1c3b30;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font:
+    bold 12px Georgia,
+    serif;
+  cursor: pointer;
+  margin-left: auto;
+}
+.map-links button.ghost {
+  background: #e4ebd8;
+  color: #214c32;
+  border: 1px solid #9fb08a;
+}
+/* Sesi 7 — Cari di seluruh buku */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tool-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#searchButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#searchButton svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#searchDialog {
+  width: min(640px, 96vw);
+  max-height: 88dvh;
+  padding: 18px;
+  margin: auto;
+  background: #f6f6e8;
+  border: 1px solid #bdc6aa;
+  border-radius: 14px;
+  overflow: hidden;
+}
+#searchDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.search-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.search-head h2 {
+  font:
+    25px Georgia,
+    serif;
+  margin: 4px 0 0;
+}
+#closeSearch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #acb895;
+  background: #e8edd8;
+  font-size: 22px;
+  cursor: pointer;
+}
+.search-box input {
+  width: 100%;
+  box-sizing: border-box;
+  font:
+    17px Georgia,
+    serif;
+  padding: 12px 14px;
+  border: 2px solid #84956e;
+  border-radius: 10px;
+  background: #fffdf4;
+  color: #1f3a2c;
+}
+.search-box input:focus-visible {
+  outline: 3px solid #d9a427;
+  outline-offset: 1px;
+}
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.search-chips[hidden] {
+  display: none;
+}
+.search-chips button {
+  border: 1px solid #9fb08a;
+  background: #e4ebd8;
+  color: #214c32;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font:
+    bold 13px Georgia,
+    serif;
+  cursor: pointer;
+}
+#searchCount {
+  margin: 0;
+  font:
+    12px Arial,
+    sans-serif;
+  color: #5f6d52;
+  min-height: 16px;
+}
+#searchResults {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+}
+#searchResults button {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  border: 1px solid #c9d1b3;
+  border-radius: 10px;
+  background: #fffdf4;
+  cursor: pointer;
+  color: #243f34;
+}
+#searchResults button:hover,
+#searchResults button:focus-visible {
+  border-color: #2f6a54;
+  background: #f2f7e4;
+}
+#searchResults b {
+  font:
+    bold 14px Georgia,
+    serif;
+  color: #214c32;
+}
+#searchResults span {
+  font:
+    11px Arial,
+    sans-serif;
+  color: #6f7653;
+  align-self: center;
+}
+#searchResults em {
+  grid-column: 1/-1;
+  font:
+    normal 12.5px/1.45 Arial,
+    sans-serif;
+  color: #44543d;
+}
+#searchResults mark,
+.search-hit {
+  background: #f6d77a;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.search-hit {
+  animation: hitFade 9s ease-out forwards;
+}
+@keyframes hitFade {
+  0%,
+  70% {
+    background: #f6d77a;
+  }
+  100% {
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-hit {
+    animation: none;
+  }
+}
+/* Sesi 8: Mode Baca Malam */
+html[data-malam] {
+  background: #0f1411;
+  color-scheme: dark;
+}
+html[data-malam] body {
+  background: #0f1411;
+}
+html[data-malam] main,
+html[data-malam] footer,
+html[data-malam] .drawer,
+html[data-malam] dialog {
+  filter: invert(0.93) hue-rotate(180deg) sepia(0.28) brightness(0.9);
+}
+html[data-malam] img,
+html[data-malam] canvas,
+html[data-malam] iframe,
+html[data-malam] .map-spot i {
+  filter: invert(1) hue-rotate(180deg);
+}
+html[data-malam] .page-content img {
+  filter: invert(1) hue-rotate(180deg) brightness(0.88);
+}
+html[data-malam] .shade,
+html[data-malam] dialog::backdrop {
+  background: #000a;
+}
+.night-header svg {
+  fill: none;
+}
+.night-header[aria-pressed='true'] {
+  background: #f1e3b8;
+  color: #3a2f12;
+  border-color: #d9a427;
+}
+html[data-malam] .night-header[aria-pressed='true'] {
+  background: #e4ebd8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body,
+  html[data-malam] body {
+    transition: background-color 0.4s;
+  }
+  .topbar,
+  main,
+  footer {
+    transition: filter 0.4s;
+  }
+}
+html[data-malam] .cover-title {
+  filter: invert(1) hue-rotate(180deg);
+}
+html[data-malam] .topbar {
+  background: #101612;
+  border-bottom-color: #ffffff14;
+}
+/* Sesi 9 */
+.quiz-best {
+  display: block;
+  margin-top: 9px;
+  font:
+    600 11px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.6px;
+  color: #8a6a1f;
+}
+/* Sesi 10 */
+.quiz-share {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 14px;
+  border: 1px solid #b99150;
+  border-radius: 20px;
+  background: #234b3d;
+  color: #fffaf0;
+  font:
+    600 12px Arial,
+    sans-serif;
+}
+#shareDialog {
+  max-width: 420px;
+  width: 92vw;
+  text-align: center;
+}
+#shareImg {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #122a21;
+}
+#shareDialog .solid-button {
+  width: 100%;
+  margin: 14px 0 8px;
+  border: 0;
+}
+#shareNote {
+  min-height: 1.4em;
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+/* Sesi 98: kepala dialog Bagikan rapi, sejajar, menarik */
+#shareDialog {
+  position: relative;
+  padding: 34px 22px 22px;
+}
+#shareDialog .close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  float: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f1ead3;
+  color: #234b3d;
+  font:
+    400 28px/1 Arial,
+    sans-serif;
+  cursor: pointer;
+}
+#shareDialog .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  font:
+    700 11px/1 Arial,
+    sans-serif;
+  letter-spacing: 3px;
+  color: #8a6a1f;
+}
+#shareDialog .eyebrow::before,
+#shareDialog .eyebrow::after {
+  content: '';
+  flex: 0 1 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b99150);
+}
+#shareDialog .eyebrow::after {
+  transform: scaleX(-1);
+}
+#shareDialog h2 {
+  margin: 12px 0 4px;
+  font:
+    700 clamp(24px, 7.4vw, 30px) / 1.15 Georgia,
+    serif;
+  color: #234b3d;
+  text-align: center;
+  text-wrap: balance;
+}
+#shareDialog h2::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #d9a427, #b99150);
+}
+#shareImg {
+  margin: 12px 0 4px;
+}
+/* Sesi 99: cahaya emas bab "Berikutnya" di menu tidak terpotong di tepi kiri/kanan */
+#book .page-body.menu-page {
+  box-sizing: border-box;
+  margin-left: -14px;
+  margin-right: -14px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+/* Sesi 100: kunci ukuran teks; kanvas buku tetap 480x650 sehingga teks tidak boleh membengkak mengikuti ukuran font perangkat */
+html,
+body {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* Sesi 11 */
+#sharePageButton svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  vertical-align: -2px;
+}
+/* Sesi 12 */
+#quoteShare {
+  position: fixed;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #234b3d;
+  color: #fffaf0;
+  border: 1px solid #d9a427;
+  font:
+    600 13px Arial,
+    sans-serif;
+  box-shadow: 0 8px 24px #0006;
+  white-space: nowrap;
+  animation: qpop 0.16s ease-out;
+}
+@keyframes qpop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #quoteShare {
+    animation: none;
+  }
+}
+/* Sesi 13 — Rute Jelajah: bab berikutnya disorot di menu + tombol lanjut */
+#book .passport-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+#book .passport-next {
+  border: 0;
+  border-radius: 999px;
+  background: #d9a427;
+  color: #1c3b30;
+  font:
+    bold 11px Georgia,
+    serif;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 #a67f1a;
+}
+#book .passport-next[hidden] {
+  display: none;
+}
+#book .passport-next:hover,
+#book .passport-next:focus-visible {
+  background: #e6b83a;
+}
+#book .chapter-tile.next-up {
+  border-color: #d9a427;
+  box-shadow:
+    0 0 0 2px #fff8e6,
+    0 0 0 4px #d9a427;
+  animation: nextUp 2.4s ease-in-out infinite;
+}
+#book .chapter-tile.next-up:before {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  background: #d9a427;
+  color: #1c3b30;
+  font:
+    bold 8px/1 Georgia,
+    serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
+}
+@keyframes nextUp {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px #fff8e6,
+      0 0 0 4px #d9a427;
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px #fff8e6,
+      0 0 0 7px #d9a42755;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #book .chapter-tile.next-up {
+    animation: none;
+  }
+}
+/* Sesi 14 — Sampul desktop: panel isi buku dan mulai cepat */
+.cover-aside {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--aw, 220px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+.cover-aside[hidden] {
+  display: none;
+}
+.cover-aside.left {
+  right: calc(50% + var(--ch, 255px) + 24px);
+}
+.cover-aside.right {
+  left: calc(50% + var(--ch, 255px) + 24px);
+}
+.aside-label {
+  margin: 0 0 2px;
+  font:
+    bold 10px Arial,
+    sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7d6a3a;
+}
+.cover-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cover-aside li,
+.cover-aside button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fffaf0cc;
+  border: 1px solid #d6c9a0;
+  color: #243f34;
+}
+.cover-aside li {
+  border-style: dashed;
+}
+.cover-aside b {
+  font:
+    bold 15px Georgia,
+    serif;
+  color: #214c32;
+}
+.cover-aside span {
+  font:
+    12px/1.35 Arial,
+    sans-serif;
+  color: #5f6d52;
+}
+.cover-aside button {
+  cursor: pointer;
+  box-shadow: 0 2px 0 #d6c9a0;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.cover-aside button:hover,
+.cover-aside button:focus-visible {
+  transform: translateY(-2px);
+  border-color: #2f6a54;
+}
+.cover-aside button:focus-visible {
+  outline: 3px solid #d9a427;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-aside button {
+    transition: none;
+  }
+}

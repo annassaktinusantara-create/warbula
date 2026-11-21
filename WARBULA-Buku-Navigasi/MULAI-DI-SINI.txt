@@ -22,7 +22,8 @@ Anda juga dapat menjalankan BUKA-WARBULA.bat langsung dari folder hasil ekstrak.
 
 PENGEMBANGAN
 Buka folder proyek dalam Codex lokal. Isi buku ada di content.js, desain di
-style.css. Jangan memisahkan folder assets dari index.html.
+folder css, kode di folder js. Jangan memisahkan folder assets, css, dan js
+dari index.html.
 Website tetap statis dan siap dipindahkan ke GitHub Pages nanti.
 server-local.ps1 dan BAT hanya untuk pemakaian lokal.
 

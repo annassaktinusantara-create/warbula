@@ -1,0 +1,1146 @@
+/* 05-hp.css — Sesi 87-95: tampilan HP (mockup, bilah tab bawah, laci alat, header ringkas, audit HP).
+   File css/ dimuat berurutan (01..05); aturan yang belakangan menimpa yang lebih awal. */
+/* Sesi 87: Poles UI/UX (ikon seragam, HP muat satu layar, petunjuk geser tab, fokus terlihat) */
+.reader-tools .tool-buttons button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reader-tools .tool-buttons button {
+  transition:
+    background 0.18s,
+    transform 0.12s,
+    box-shadow 0.18s;
+}
+.reader-tools .tool-buttons button:active {
+  transform: scale(0.96);
+}
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #d9a427;
+  outline-offset: 2px;
+}
+.tab-rail.fade-r {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+}
+.tab-rail.fade-l {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 26px);
+  mask-image: linear-gradient(to right, transparent, #000 26px);
+}
+.tab-rail.fade-l.fade-r {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+}
+@media (max-width: 600px) and (max-height: 860px) {
+  .reader-tools .tool-buttons button {
+    min-height: 48px !important;
+    height: 48px !important;
+  }
+}
+/* Sesi 88: HP sesuai mockup */
+#cvPill {
+  display: none;
+}
+@media (max-width: 600px) {
+  #homeButton {
+    display: none;
+  }
+  .topbar .header-icon {
+    border-radius: 50%;
+    background: #f3ead2;
+    color: #1d4a3b;
+    border: 0;
+    box-shadow: inset 0 0 0 2px #ffffff55;
+  }
+  .topbar .header-icon svg {
+    stroke: #1d4a3b;
+    stroke-width: 1.9;
+  }
+  body.on-cover .tab-rail {
+    display: none;
+  }
+  body.on-cover #cvPill {
+    display: flex;
+  }
+  .cover-author .cv-start,
+  .cover-author .cv-side {
+    display: none !important;
+  }
+  #cvPill {
+    align-items: center;
+    width: calc(100% - 24px);
+    border: 0;
+    background: linear-gradient(#2f6a54, #1f4a3a);
+    color: #fffaf0;
+    cursor: pointer;
+    font-family: system-ui, sans-serif;
+  }
+  #cvPill:active {
+    transform: scale(0.98);
+  }
+  #cvPill .cp-ic {
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid #f3ead2;
+    display: grid;
+    place-items: center;
+  }
+  #cvPill svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #cvPill .cp-tx {
+    flex: 1;
+    text-align: center;
+    display: grid;
+  }
+  #cvPill strong {
+    font:
+      700 20px/1.15 Georgia,
+      serif;
+  }
+  #cvPill small {
+    font:
+      500 13px/1.2 system-ui,
+      sans-serif;
+    opacity: 0.92;
+  }
+  #cvPill .cp-boat {
+    flex: none;
+    display: block;
+  }
+  .reader-tools {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    margin: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  .reader-tools .reading-hint {
+    display: none;
+  }
+  .reader-tools .tool-buttons {
+    display: flex !important;
+    justify-content: space-around;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+  }
+  .reader-tools .tool-buttons button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 58px !important;
+    min-height: 58px !important;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    border-radius: 14px;
+    font:
+      500 12px/1.1 system-ui,
+      sans-serif;
+  }
+  .reader-tools .tool-buttons button svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .reader-tools .tool-buttons button:active {
+    background: #e3eacb !important;
+  }
+  .reader-tools .tool-buttons #tabMore svg circle {
+    fill: currentColor;
+    stroke: none;
+  }
+  #moreSheet {
+    position: fixed;
+    display: grid;
+    background: #fffaf0;
+    box-shadow: 0 12px 32px #0005;
+  }
+  #moreSheet[hidden] {
+    display: none;
+  }
+  #moreSheet button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border: 0;
+    border-radius: 14px;
+    background: #f3ead2;
+    color: #234b3d;
+    font:
+      600 12.5px system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  #moreSheet svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #noteToast {
+    bottom: 90px;
+  }
+  .reader-tools .tool-buttons #sharePageButton,
+  .reader-tools .tool-buttons #searchButton,
+  .reader-tools .tool-buttons #unreadButton,
+  .reader-tools .tool-buttons #focusButton,
+  .reader-tools .tool-buttons #fullscreen {
+    display: none !important;
+  }
+  .reader-tools .tool-buttons #tabHome,
+  .reader-tools .tool-buttons #galleryButton,
+  .reader-tools .tool-buttons #surpriseButton,
+  .reader-tools .tool-buttons #timelineButton,
+  .reader-tools .tool-buttons #tabMore {
+    display: flex !important;
+  }
+  .reader-tools .tool-buttons #focusButton:before {
+    display: none;
+  }
+  .reader-tools .tool-buttons button {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  body.fokus .reader-tools,
+  body.fokus #cvPill {
+    display: none !important;
+  }
+  body.fokus {
+    padding-bottom: 0;
+  }
+}
+/* Sesi 89b: hanya percantik, tanpa menghilangkan fitur (slider bambu, bilah bawah membulat) */
+@media (max-width: 600px) {
+  .reader-controls .progress-area span {
+    color: #2e4a3c;
+  }
+  #pageSlider {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #pageSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #7fa05a, #3d6a45);
+    border: 3px solid #e9dcae;
+    box-shadow: 0 2px 6px #0004;
+  }
+  #pageSlider::-moz-range-thumb {
+    border-radius: 50%;
+    background: #4d7a4b;
+    border: 3px solid #e9dcae;
+  }
+  .reader-tools {
+    border-radius: 22px 22px 0 0;
+  }
+}
+/* Sesi 89c: pil Mulai Menjelajah / Lanjut Membaca diperkecil dan dipadatkan */
+@media (max-width: 600px) {
+  #cvPill {
+    min-height: 46px;
+    gap: 8px;
+    margin: 8px auto 4px;
+    padding: 5px 16px 5px 8px;
+    border-radius: 26px;
+    box-shadow:
+      0 5px 12px #1d4a3b44,
+      inset 0 1px 0 #ffffff30;
+  }
+  #cvPill .cp-ic {
+    width: 34px;
+    height: 34px;
+    border-width: 1.5px;
+  }
+  #cvPill .cp-ic svg {
+    width: 20px;
+    height: 20px;
+  }
+  #cvPill strong {
+    font-size: 16px;
+    line-height: 1.1;
+  }
+  #cvPill small {
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+  #cvPill .cp-tx {
+    gap: 0;
+  }
+  #cvPill .cp-boat {
+    width: 34px;
+  }
+  #cvPill .cp-boat svg {
+    width: 34px;
+    height: 25px;
+  }
+}
+/* Sesi 90: laci alat */
+@media (max-width: 600px) {
+  #moreSheet {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+    padding: 8px 12px 14px !important;
+    max-height: 58vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0 !important;
+    border: 0 !important;
+    border-top: 2px solid #d9a427 !important;
+    animation: laciUp 0.22s ease-out;
+  }
+  @keyframes laciUp {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  #moreSheet .laci-grip {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: 42px;
+    height: 5px;
+    border-radius: 3px;
+    background: #c9b88a;
+    margin: 2px 0 0;
+  }
+  #moreSheet .laci-title {
+    grid-column: 1/-1;
+    font:
+      700 14px Georgia,
+      serif;
+    color: #234b3d;
+    text-align: center;
+  }
+  #moreSheet button {
+    min-height: 74px !important;
+    font-size: 11.5px !important;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  #moreSheet {
+    z-index: 90 !important;
+  }
+}
+/* Sesi 91: header HP 2 tombol */
+#aboutHeader {
+  display: none;
+}
+@media (max-width: 600px) {
+  #listenButton,
+  #nightButton,
+  #bookmark {
+    display: none !important;
+  }
+  #aboutHeader {
+    display: grid !important;
+  }
+  .topbar .header-actions {
+    gap: 10px;
+  }
+  .topbar .header-icon {
+    width: 46px;
+    height: 46px;
+  }
+}
+/* Sesi 92: footer HP disembunyikan, slider bambu dan status halaman dipadatkan */
+@media (max-width: 600px) {
+  body > footer,
+  footer {
+    display: none !important;
+  }
+  .reader-controls {
+    margin-top: 6px !important;
+    gap: 6px !important;
+  }
+  .reader-controls .progress-area {
+    gap: 8px !important;
+  }
+  .reader-controls .progress-area span {
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.1;
+  }
+  #pageSlider {
+    border-radius: 5px;
+  }
+}
+/* Sesi 93: baris bambu di tengah ruang kosong (turun ke bawah) */
+@media (max-width: 600px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 80px - 78px - env(safe-area-inset-bottom));
+  }
+  main > .book-scene,
+  main > #cvPill {
+    flex: none;
+  }
+  main .reader-controls {
+    padding: 0 2px;
+  }
+}
+/* ===== Sesi 94: audit UI/UX HP (hanya perbaikan, tanpa fitur baru) ===== */
+/* A. Drawer Daftar isi di atas bilah bawah, pil, dan toast (sebelumnya tertimpa); kontras teks drawer >= 4.5:1 */
+.drawer .muted {
+  color: #5f6853;
+}
+.chapter-link small {
+  color: #68725a;
+}
+.chapter-link em {
+  color: #6d7860;
+}
+.drawer-note {
+  color: #6b7360;
+}
+.drawer .eyebrow {
+  color: #5f6c43;
+}
+@media (max-width: 600px) {
+  .shade {
+    z-index: 100;
+  }
+  .drawer {
+    z-index: 101;
+    width: min(420px, 94vw);
+    padding: 22px 22px calc(28px + env(safe-area-inset-bottom));
+  }
+  .drawer .close {
+    width: 48px;
+    height: 48px;
+    font-size: 30px;
+    display: grid;
+    place-items: center;
+    margin: -8px -10px 0 0;
+  }
+  .chapter-link {
+    min-height: 56px;
+  }
+  .chapter-link small {
+    font-size: 11px;
+    letter-spacing: 0.3px;
+  }
+  .drawer h2 {
+    font-size: 30px;
+    margin: 6px 0 10px;
+  }
+  .drawer nav {
+    margin-top: 14px;
+  }
+  .saved-link {
+    min-height: 48px;
+  }
+
+  /* B. Ukuran buku mengikuti lebar DAN tinggi layar; slider tidak tertutup bilah (HP pendek tidak perlu digulir) */
+  :root {
+    --chrome: 244px;
+    --bw: min(420px, calc(100vw - 16px), calc((100vh - var(--chrome)) * 0.7385));
+  }
+  @supports (height: 100dvh) {
+    :root {
+      --bw: min(420px, calc(100vw - 16px), calc((100dvh - var(--chrome)) * 0.7385));
+    }
+  }
+  main {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .book-scene {
+    max-width: none !important;
+  }
+  #book.book {
+    max-width: var(--bw) !important;
+  }
+  .tab-rail {
+    max-width: var(--bw) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main .reader-controls {
+    width: min(100%, var(--bw)) !important;
+    margin: auto auto !important;
+    position: relative;
+    z-index: 6;
+    padding-top: 12px !important;
+  }
+
+  /* C. Slider: area sentuh 30px (garis tetap 9px), kenop 26px */
+  #pageSlider {
+    height: 30px !important;
+    margin: -9px 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    touch-action: pan-x;
+  }
+  #pageSlider::-webkit-slider-runnable-track {
+    height: 9px !important;
+    border-radius: 5px;
+    background: repeating-linear-gradient(90deg, #6f8f4f 0 26px, #355f3f 26px 28px) !important;
+    box-shadow: inset 0 2px 3px #0003;
+  }
+  #pageSlider::-webkit-slider-thumb {
+    width: 26px !important;
+    height: 26px !important;
+    margin-top: -8.5px !important;
+    border-width: 3px !important;
+  }
+  #pageSlider::-moz-range-track {
+    height: 9px !important;
+    border-radius: 5px;
+    background: repeating-linear-gradient(90deg, #6f8f4f 0 26px, #355f3f 26px 28px) !important;
+  }
+  #pageSlider::-moz-range-thumb {
+    width: 20px !important;
+    height: 20px !important;
+    border-width: 3px !important;
+  }
+  #pageSlider:focus-visible {
+    outline-offset: 2px;
+  }
+
+  /* D. Header: subjudul merek terbaca, tombol sama besar */
+  .brand small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+  .brand {
+    letter-spacing: 1.6px;
+  }
+
+  /* E. Sampul: baris penulis di tengah (sebelumnya terdorong ke kiri) dan label kecil terbaca */
+  #book .page-content .cover-author {
+    display: block;
+    text-align: center;
+  }
+  .cover-author small {
+    font-size: 9.5px;
+    letter-spacing: 1.6px;
+  }
+  #book .cover-title .tiny {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  /* F. Navigasi dalam halaman (Kembali / Menu / Lanjut): area ketuk penuh tinggi + perluasan tak terlihat */
+  #book .page-nav {
+    height: 38px;
+  }
+  #book .page-nav button {
+    align-self: stretch;
+    height: 100%;
+    position: relative;
+    font-size: 12px;
+  }
+  #book .page-nav button::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: -8px;
+    bottom: -8px;
+  }
+
+  /* G. Teks kecil di dalam buku dinaikkan (skala HP ~0,74-0,78 membuatnya 5-7px) */
+  #book .page-kicker {
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
+  }
+  #book .tile-number {
+    font-size: 10.5px;
+  }
+  #book .status-chip {
+    font-size: 10px;
+  }
+  #book .bibliography .ref-type {
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+  }
+  #book .district-map figcaption {
+    font-size: 13px;
+  }
+  #book .passport-next {
+    font-size: 12.5px;
+    padding: 6px 12px;
+    position: relative;
+  }
+  #book .passport-next::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
+  }
+  #book .menu-extra button {
+    font-size: 13px;
+    padding: 8px 4px;
+    min-height: 34px;
+    position: relative;
+  }
+  #book .menu-extra button::after {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
+  }
+  #book .quiz-card {
+    padding: 6px 10px;
+  }
+  #book .quiz-card h3 {
+    margin-bottom: 4px;
+    min-height: 34px;
+  }
+  #book .quiz-pair {
+    gap: 7px;
+  }
+  #book .quiz-page h2 {
+    margin-bottom: 8px;
+  }
+  #book .quiz-options {
+    gap: 3px;
+  }
+  #book .quiz-option {
+    min-height: 33px;
+    font-size: 13px;
+  }
+  #book .quiz-check,
+  #book .quiz-reset {
+    font-size: 12.5px;
+    padding: 6px 14px;
+    min-height: 30px;
+    margin-top: 4px;
+  }
+
+  /* H. Deret tab bab: sasaran ketuk lebih tinggi dan lebih lebar */
+  .tab-rail {
+    min-height: 42px;
+  }
+  .bab-tab {
+    flex: 0 0 35px !important;
+    height: 36px !important;
+    font-size: 13px;
+  }
+  .bab-tab.on {
+    flex-basis: 40px !important;
+    height: 42px !important;
+  }
+  .bab-tab[data-g='1'] {
+    --tc: #8f6a1f;
+  }
+
+  /* I. Toast dan pil tidak menutupi bilah bawah */
+  #badgeToast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .day-toast {
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+/* J. HP pendek (<=760px tinggi): ruang dihemat agar tidak perlu menggulir */
+@media (max-width: 600px) and (max-height: 760px) {
+  :root {
+    --chrome: 213px;
+  }
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  main {
+    padding-top: 8px !important;
+  }
+  #cvPill {
+    margin: 6px auto 2px !important;
+  }
+  .topbar {
+    height: 54px !important;
+  }
+  .topbar .header-icon,
+  #aboutHeader {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .brand-mark {
+    width: 30px !important;
+    height: 34px !important;
+  }
+  .reader-tools .tool-buttons button {
+    height: 52px !important;
+    min-height: 52px !important;
+  }
+}
+/* Pil Istilah menimpa tombol Mulai Menjelajah di layar pendek: disembunyikan di <=720px (istilah tetap ada di Glosarium dan Acak) */
+@media (max-width: 600px) and (max-height: 720px) {
+  .day-toast.dt-mini {
+    display: none !important;
+  }
+}
+/* K. HP mendatar: header ringkas agar buku lebih terlihat */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 950px) {
+  .topbar .header-icon {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  main {
+    padding-top: 8px !important;
+  }
+}
+/* L. Mode malam: filter pada <main> menjadikannya containing block sehingga bilah bawah (fixed) naik ±96px,
+   menutupi buku dan slider. Filter dipindah ke anak-anak main (tampilan sama, bilah kembali menempel ke layar). */
+html[data-malam] main {
+  filter: none;
+}
+html[data-malam] main > * {
+  filter: invert(0.93) hue-rotate(180deg) sepia(0.28) brightness(0.9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main > * {
+    transition: filter 0.4s;
+  }
+}
+/* M. Pil Istilah lebih ramping agar tidak menyentuh baris slider */
+@media (max-width: 600px) {
+  .day-toast.dt-mini {
+    bottom: calc(73px + env(safe-area-inset-bottom)) !important;
+    min-height: 0 !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+}
+/* N. Laci "Semua alat" ikut mode malam (sebelumnya tetap krem terang) */
+html[data-malam] #moreSheet {
+  filter: invert(0.93) hue-rotate(180deg) sepia(0.28) brightness(0.9);
+}
+/* O. Logo sampul di mode gelap: .cover-title sudah membalik warna kembali, jadi aturan ".page-content img" tidak boleh
+   membalik lagi (sebelumnya warna logo terbalik 3x). Latar logo STKIP kini transparan (assets/logo-stkip.png). */
+html[data-malam] .cover-title img {
+  filter: none;
+}
+/* Sesi 95: header dikecilkan dan dipadatkan (komentar pemilik); logo tetap tampil di semua ukuran */
+.brand-mark {
+  flex: 0 0 auto;
+}
+.topbar {
+  height: 64px !important;
+}
+.brand {
+  font-size: 16px !important;
+  letter-spacing: 1.5px !important;
+  gap: 9px !important;
+  line-height: 1.05;
+}
+.brand-mark {
+  width: 36px !important;
+  height: 39px !important;
+}
+.brand-mark svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+.brand small {
+  display: block !important;
+  font-size: 8px !important;
+  letter-spacing: 1.2px !important;
+  margin-top: 3px !important;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .topbar {
+    height: 46px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  .brand {
+    font-size: 13px !important;
+    letter-spacing: 1.2px !important;
+    gap: 7px !important;
+  }
+  .brand-mark {
+    width: 27px !important;
+    height: 30px !important;
+  }
+  .brand-mark svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  .brand small {
+    font-size: 7.5px !important;
+    letter-spacing: 0.9px !important;
+    margin-top: 2px !important;
+  }
+  .topbar .header-actions {
+    gap: 6px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 950px) {
+  .topbar {
+    height: 42px !important;
+  }
+  .brand small {
+    display: block !important;
+  }
+  .brand-mark {
+    width: 25px !important;
+    height: 28px !important;
+  }
+  .topbar .header-icon,
+  #aboutHeader {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+/* Sesi 95b: judul "Ngawi" dipindah ke header (komentar pemilik); baris judul di atas buku dihapus */
+.header-title {
+  display: block !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: center;
+}
+.header-title strong {
+  display: block;
+  font:
+    normal 22px Georgia,
+    serif !important;
+  letter-spacing: 1.5px !important;
+  color: #fff8e8;
+  line-height: 1;
+}
+@media (max-width: 800px) {
+  .header-title strong {
+    font-size: 18px !important;
+    letter-spacing: 1.2px !important;
+  }
+}
+/* Sesi 95c: dua tombol header (Tentang, Daftar isi) dipercantik: ikon baru, gaya emas-krem seragam, ukuran dan jarak presisi */
+.topbar .header-actions {
+  align-items: center !important;
+  gap: 8px !important;
+}
+.topbar .header-icon,
+#aboutHeader {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 0;
+  background: linear-gradient(150deg, #fcf5df 0%, #efdfb5 100%) !important;
+  border: 1px solid #d8c288 !important;
+  box-shadow:
+    inset 0 1px 0 #fffbe9,
+    inset 0 -1px 0 #c7ad6c55,
+    0 2px 6px #0b1d1566 !important;
+  color: #1d4a3b;
+  transform: none !important;
+  transition:
+    filter 0.15s,
+    box-shadow 0.15s;
+}
+.topbar .header-icon svg {
+  display: block;
+  width: 21px !important;
+  height: 21px !important;
+  margin: 0;
+  stroke: #1d4a3b !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.topbar .header-icon:active {
+  filter: brightness(0.93);
+  box-shadow:
+    inset 0 2px 4px #8a6f3a44,
+    0 1px 2px #0b1d1566 !important;
+}
+.topbar .header-icon:focus-visible {
+  outline: 2px solid #e8d4a6;
+  outline-offset: 2px;
+}
+.topbar .header-icon[aria-pressed='true'] {
+  background: linear-gradient(150deg, #e1ead0, #c4d5a8) !important;
+  border-color: #7f9a62 !important;
+}
+@media (max-width: 800px) {
+  .topbar .header-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+html[data-malam] .topbar .header-icon {
+  box-shadow:
+    inset 0 1px 0 #fffbe9,
+    inset 0 -1px 0 #c7ad6c55,
+    0 2px 6px #000a !important;
+}
+@media (max-width: 800px) {
+  .topbar .header-icon,
+  #aboutHeader {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+/* Sesi 95d: tombol "Bab berikut" dihapus; di akhir bab tombol Menu menyala dengan tulisan kecil "bab berikutnya"; teks Lanjut yang nonaktif kini terbaca */
+#book .page-nav button:disabled {
+  visibility: hidden;
+}
+#book .nav-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+#book .nav-hint {
+  display: none;
+  font:
+    600 7.5px/1 Georgia,
+    serif;
+  letter-spacing: 0.5px;
+  color: #7a5a12;
+  margin-top: 2px;
+  text-transform: lowercase;
+}
+#book .page-nav button.glow {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+#book .page-nav button.glow .nav-hint {
+  display: block;
+}
+@keyframes navglow {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 1.5px #c9a24a,
+      0 0 6px 1px #e8c35f55;
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1.5px #d4a93e,
+      0 0 16px 4px #f0c850cc;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #book .page-nav button.glow {
+    animation: none;
+  }
+}
+/* Sesi 95f: tombol Menu menyala dirapikan: diperkecil, di dalam batas bilah, sejajar tengah; cahaya berputar (loop) hanya di dalam tombol */
+#book .page-nav button.glow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  align-self: center !important;
+  height: 30px !important;
+  min-width: 92px !important;
+  padding: 0 10px !important;
+  gap: 5px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #fff6d6, #f3d88c);
+  animation: navpulse 2s ease-in-out infinite;
+  box-shadow:
+    inset 0 0 0 1.5px #c9a24a,
+    inset 0 0 6px 1px #f2d06a99;
+}
+#book .page-nav button.glow::after {
+  display: none;
+}
+#book .page-nav button.glow::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -2px;
+  bottom: -2px;
+  left: -60%;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, #ffffffd9, transparent);
+  transform: skewX(-20deg);
+  animation: navsweep 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+#book .page-nav button.glow > * {
+  position: relative;
+  z-index: 1;
+}
+#book .page-nav button.glow .nav-home-icon {
+  width: 11px;
+  height: 11px;
+}
+#book .page-nav button.glow .nav-text {
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1;
+}
+#book .page-nav button.glow .nav-text > span:first-child {
+  font-size: 11px;
+  line-height: 1.05;
+}
+#book .page-nav button.glow .nav-hint {
+  font-size: 6.5px;
+  letter-spacing: 0.4px;
+  margin-top: 1.5px;
+  color: #6f520f;
+}
+@keyframes navpulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 1.5px #c9a24a,
+      inset 0 0 5px 0 #f2d06a66;
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1.5px #d6ab3c,
+      inset 0 0 12px 3px #ffe38fcc;
+  }
+}
+@keyframes navsweep {
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 125%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #book .page-nav button.glow,
+  #book .page-nav button.glow::before {
+    animation: none;
+  }
+  #book .page-nav button.glow::before {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  #book .page-nav button.glow {
+    min-width: 86px !important;
+    padding: 0 8px !important;
+  }
+}
+/* Sesi 96: sungai mengalir di latar bawah HP + bilah bawah transparan */
+@media (max-width: 600px) {
+  body::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: min(330px, 42dvh);
+    z-index: 0;
+    pointer-events: none;
+    background: url('../assets/sungai-latar.webp?v=sungai-3') 62% bottom/auto 100% no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+    opacity: 0.96;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+  }
+  .reader-tools {
+    background: rgba(251, 247, 233, 0.42) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(1.2);
+    backdrop-filter: blur(6px) saturate(1.2);
+    border-top: 1px solid rgba(220, 213, 184, 0.7) !important;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.07) !important;
+  }
+  .reader-tools .tool-buttons button {
+    color: #1d4a3b;
+    text-shadow: 0 0 6px rgba(251, 247, 233, 0.9);
+  }
+  html[data-malam] body::after {
+    opacity: 0.55;
+    filter: brightness(0.55) saturate(0.9);
+  }
+  html[data-malam] .reader-tools {
+    background: rgba(251, 247, 233, 0.8) !important;
+  }
+  body.fokus::after {
+    display: none;
+  }
+  html[data-malam] .reader-tools .tool-buttons button {
+    text-shadow: none;
+    color: #0b2a20;
+  }
+}
+/* Sesi 96d: kapal di pil Lanjut/Mulai bergerak mengarungi gelombang */
+#cvPill .cp-boat svg {
+  overflow: hidden;
+}
+#cvPill .cp-boat .wv2 {
+  opacity: 0.55;
+  stroke-width: 1.2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cvPill .cp-boat .bt {
+    animation: btRock 4.2s ease-in-out infinite;
+    transform-origin: 24px 27px;
+  }
+  #cvPill .cp-boat .wv {
+    animation: wvFlow 2.4s linear infinite;
+  }
+  #cvPill .cp-boat .wv2 {
+    animation-duration: 3.8s;
+  }
+}
+@keyframes btRock {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3.5deg);
+  }
+  25% {
+    transform: translateY(-1.6px) rotate(0);
+  }
+  50% {
+    transform: translateY(0.4px) rotate(3.5deg);
+  }
+  75% {
+    transform: translateY(1.2px) rotate(0);
+  }
+}
+@keyframes wvFlow {
+  to {
+    transform: translateX(-24px);
+  }
+}
