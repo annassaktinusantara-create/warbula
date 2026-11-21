@@ -1105,7 +1105,7 @@ function init() {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-page]');
     if (b) {
-      if (b.closest('#mapDialog')) mapDialog.close();
+      if (b.closest('#mapDialog')) window.__app.mapDialog.close();
       go(+b.dataset.page - 1, false);
       if (!$('#contents').hidden) close();
     }
@@ -1152,301 +1152,6 @@ function init() {
       $('#fullscreen span').textContent = 'Tidak tersedia';
     }
   };
-  // Titik kecamatan pada peta (koordinat dalam % dari gambar 1181 x 760). Bab hanya ditautkan bila teks buku menyebut kecamatannya.
-  const mapSpots = [
-    ['Karanganyar', 23, 18],
-    ['Pitu', 52, 33],
-    ['Ngawi', 60, 37],
-    ['Mantingan', 12.5, 39],
-    ['Widodaren', 25, 44],
-    ['Kedunggalar', 39.5, 48],
-    ['Kasreman', 73, 40.5],
-    ['Bringin', 84.5, 42],
-    ['Padas', 74.5, 54],
-    ['Paron', 47.5, 58],
-    ['Geneng', 62, 60],
-    ['Karangjati', 82.5, 60.5],
-    ['Pangkur', 77, 67],
-    ['Kwadungan', 71.5, 71.5],
-    ['Gerih', 54.5, 73],
-    ['Ngrambe', 22.5, 69],
-    ['Sine', 14.7, 71],
-    ['Jogorogo', 28.5, 79.5],
-    ['Kendal', 36.5, 83.5]
-  ];
-  const mapChapters = { Kedunggalar: ['03', '05'], Ngawi: ['04'], Paron: ['07'], Kasreman: ['08'] };
-  const chapterByNumber = n => chapters.find(c => c.number === n);
-  // Tur Terpandu: urutan perhentian mengikuti urutan bab di buku (hanya bab yang lokasinya disebut teks).
-  const tourStops = [
-    ['03', 'Kedunggalar', -1.6],
-    ['04', 'Ngawi', 0],
-    ['05', 'Kedunggalar', 1.6],
-    ['07', 'Paron', 0],
-    ['08', 'Kasreman', 0]
-  ];
-  let tourIndex = -1;
-  const stopPoint = st => {
-    const sp = mapSpots.find(m => m[0] === st[1]);
-    return [(sp[1] + st[2]) * 11.81, (sp[2] + 4.6) * 7.6];
-  };
-  function drawRoute(i) {
-    const svg = $('#mapRoute'),
-      pts = tourStops
-        .map(stopPoint)
-        .map(p => p.join(','))
-        .join(' '),
-      done = tourStops
-        .slice(0, i + 1)
-        .map(stopPoint)
-        .map(p => p.join(','))
-        .join(' ');
-    svg.innerHTML = `<polyline class="route-all" points="${pts}"/><polyline class="route-done" points="${done}"/>`;
-    svg.classList.toggle('on', i >= 0);
-  }
-  function showStop(i) {
-    tourIndex = i;
-    if (i === tourStops.length - 1)
-      try {
-        localStorage.setItem('warbula-tur', '1');
-      } catch {}
-    const st = tourStops[i],
-      c = chapterByNumber(st[0]),
-      info = $('#mapInfo');
-    document
-      .querySelectorAll('.map-spot')
-      .forEach(b => b.classList.toggle('active', b.dataset.district === st[1]));
-    drawRoute(i);
-    info.innerHTML = `<b>Perhentian ${i + 1} dari ${tourStops.length}</b><span>${st[0]} · ${escape(c.menuTitle || c.title)} · Kecamatan ${st[1]}${stamps.has(st[0]) ? ' · ✓ sudah dibaca' : ''}</span><div class="map-links"><button type="button" data-page="${c.page}">Buka bab →</button>${i > 0 ? '<button type="button" class="ghost" data-tour="prev">← Sebelumnya</button>' : ''}${i < tourStops.length - 1 ? '<button type="button" class="ghost" data-tour="next">Berikutnya →</button>' : '<button type="button" class="ghost" data-tour="end">Selesai tur</button>'}</div>`;
-    document
-      .querySelector(`.map-spot[data-district="${st[1]}"]`)
-      ?.scrollIntoView({ block: 'center', inline: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
-  }
-  function runTour(a) {
-    if (a === 'start') showStop(0);
-    else if (a === 'next') showStop(Math.min(tourStops.length - 1, tourIndex + 1));
-    else if (a === 'prev') showStop(Math.max(0, tourIndex - 1));
-    else if (a === 'end') {
-      tourIndex = -1;
-      drawRoute(-1);
-      $('#mapInfo').innerHTML =
-        '<b>Tur selesai.</b><span>Kamu sudah melihat semua lokasi bab di peta. Ketuk kecamatan mana pun untuk menjelajah lebih jauh.</span><div class="map-links"><button type="button" class="ghost" data-tour="start">↻ Ulangi tur</button></div>';
-    }
-  }
-  function buildMapPins() {
-    const box = $('#mapPins');
-    if (box.childElementCount) return;
-    if (!$('#mapRoute'))
-      box.insertAdjacentHTML(
-        'beforebegin',
-        '<svg id="mapRoute" viewBox="0 0 1181 760" preserveAspectRatio="none" aria-hidden="true"></svg>'
-      );
-    box.innerHTML = mapSpots
-      .map(([name, x, y]) => {
-        const nums = mapChapters[name] || [];
-        return `<button type="button" class="map-spot${nums.length ? ' has-chapter' : ''}" data-district="${name}" style="left:${x}%;top:${y}%" aria-label="Kecamatan ${name}${nums.length ? ', ada ' + nums.length + ' bab' : ''}">${nums.length ? `<i>${nums.join('·')}</i>` : ''}</button>`;
-      })
-      .join('');
-    showDistrict(null);
-  }
-  function showDistrict(name) {
-    const info = $('#mapInfo');
-    if (tourIndex >= 0) {
-      tourIndex = -1;
-      drawRoute(-1);
-    }
-    document
-      .querySelectorAll('.map-spot')
-      .forEach(b => b.classList.toggle('active', b.dataset.district === name));
-    if (!name) {
-      info.innerHTML =
-        '<b>Ketuk kecamatan</b> <span>untuk melihat bab yang terkait. Penanda hijau bernomor menunjukkan lokasi bab.</span> <button type="button" class="tour-start" data-tour="start">▶ Mulai tur 5 perhentian</button>';
-      return;
-    }
-    const nums = mapChapters[name] || [];
-    info.innerHTML =
-      `<b>Kecamatan ${name}</b>` +
-      (nums.length
-        ? `<span>Ada di buku:</span><div class="map-links">${nums
-            .map(n => {
-              const c = chapterByNumber(n);
-              return `<button type="button" data-page="${c.page}">${n} · ${escape(c.menuTitle || c.title)} →</button>`;
-            })
-            .join('')}</div>`
-        : '<span>Belum ada bab yang membahas kecamatan ini.</span>');
-  }
-  // Cari: indeks teks seluruh halaman isi, hasil dengan cuplikan, lalu sorot kata di halaman tujuan.
-  const searchDialog = $('#searchDialog'),
-    searchInput = $('#searchInput');
-  const fold = t =>
-    t
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-  const skipKinds = new Set(['cover', 'back', 'quiz', 'quiz-summary', 'references']),
-    skipKeys = new Set([
-      'image',
-      'imageSource',
-      'imageLicense',
-      'source',
-      'sourceName',
-      'videoId',
-      'icon',
-      'kind',
-      'number',
-      'populationSource'
-    ]);
-  function collectText(v, out) {
-    if (typeof v === 'string') {
-      if (v.length > 2 && !/^(\.\/|https?:)/.test(v)) out.push(v);
-    } else if (Array.isArray(v)) v.forEach(x => collectText(x, out));
-    else if (v && typeof v === 'object')
-      Object.entries(v).forEach(([k, x]) => {
-        if (!skipKeys.has(k)) collectText(x, out);
-      });
-  }
-  const searchIndex = pages
-    .map((p, i) => {
-      if (skipKinds.has(p.kind)) return null;
-      const parts = [];
-      collectText(p, parts);
-      const text = parts.join(' \u2022 ').replace(/\s+/g, ' ');
-      return { i, label: p.label || p.title || '', text, folded: fold(text) };
-    })
-    .filter(Boolean);
-  const searchWords = q =>
-    fold(q)
-      .split(/\s+/)
-      .filter(w => w.length > 1);
-  function runSearch() {
-    const q = searchInput.value.trim(),
-      words = searchWords(q),
-      list = $('#searchResults'),
-      count = $('#searchCount');
-    $('#searchChips').hidden = !!words.length;
-    if (!words.length) {
-      list.innerHTML = '';
-      count.textContent = q ? 'Ketik minimal dua huruf.' : '';
-      return;
-    }
-    const hits = searchIndex
-      .map(e => {
-        if (!words.every(w => e.folded.includes(w))) return null;
-        let score = 0;
-        words.forEach(w => {
-          score += e.folded.split(w).length - 1;
-        });
-        return { e, score };
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.score - a.score || a.e.i - b.e.i)
-      .slice(0, 40);
-    count.textContent = hits.length
-      ? `${hits.length} halaman ditemukan`
-      : `Tidak ada hasil untuk "${q}". Coba kata lain yang lebih pendek.`;
-    const mark = t => {
-      let out = '',
-        rest = t;
-      const f = fold(t);
-      const spans = [];
-      words.forEach(w => {
-        let p = 0;
-        while ((p = f.indexOf(w, p)) > -1) {
-          spans.push([p, p + w.length]);
-          p += w.length;
-        }
-      });
-      spans.sort((a, b) => a[0] - b[0]);
-      let pos = 0;
-      spans.forEach(([a, b]) => {
-        if (a < pos) return;
-        out += escape(t.slice(pos, a)) + '<mark>' + escape(t.slice(a, b)) + '</mark>';
-        pos = b;
-      });
-      return out + escape(t.slice(pos));
-    };
-    list.innerHTML = hits
-      .map(({ e }) => {
-        const f = e.folded,
-          at = Math.max(0, f.indexOf(words.find(w => f.includes(w))));
-        const a = Math.max(0, at - 55),
-          snippet = (a > 0 ? '… ' : '') + e.text.slice(a, a + 170) + (a + 170 < e.text.length ? ' …' : '');
-        return `<li><button type="button" data-search-page="${e.i}"><b>${escape(e.label)}</b><span>hlm ${e.i}</span><em>${mark(snippet)}</em></button></li>`;
-      })
-      .join('');
-  }
-  function openSearch() {
-    try {
-      localStorage.setItem('warbula-cari', '1');
-    } catch {}
-    searchDialog.showModal();
-    searchInput.focus();
-    searchInput.select();
-    runSearch();
-  }
-  function flashHits(idx, words) {
-    const body = book.querySelectorAll('.book-page')[idx]?.querySelector('.page-body');
-    if (!body) return;
-    const made = [];
-    body.querySelectorAll('h2,h3,p,li,figcaption,dd,dt').forEach(el => {
-      if (el.closest('button,nav,.folio')) return;
-      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT),
-        nodes = [];
-      while (w.nextNode()) nodes.push(w.currentNode);
-      nodes.forEach(n => {
-        const f = fold(n.data);
-        let best = -1,
-          len = 0;
-        words.forEach(x => {
-          const p = f.indexOf(x);
-          if (p > -1 && (best < 0 || p < best)) {
-            best = p;
-            len = x.length;
-          }
-        });
-        if (best < 0) return;
-        const mid = n.splitText(best),
-          end = mid.splitText(len),
-          sp = document.createElement('span');
-        sp.className = 'search-hit';
-        mid.parentNode.replaceChild(sp, mid);
-        sp.appendChild(mid);
-        made.push(sp);
-      });
-    });
-    setTimeout(
-      () =>
-        made.forEach(sp => {
-          if (sp.parentNode) {
-            sp.replaceWith(...sp.childNodes);
-          }
-        }),
-      9000
-    );
-  }
-  $('#searchButton').onclick = openSearch;
-  $('#closeSearch').onclick = () => searchDialog.close();
-  searchInput.addEventListener('input', runSearch);
-  $('#searchChips').innerHTML = ['fosil', 'Radjiman', 'Soerjo', 'gajah', 'Trinil', 'benteng']
-    .map(w => `<button type="button" data-chip="${w}">${w}</button>`)
-    .join('');
-  searchDialog.addEventListener('click', e => {
-    const chip = e.target.closest('[data-chip]');
-    if (chip) {
-      searchInput.value = chip.dataset.chip;
-      runSearch();
-      searchInput.focus();
-      return;
-    }
-    const r = e.target.closest('[data-search-page]');
-    if (r) {
-      const idx = +r.dataset.searchPage,
-        words = searchWords(searchInput.value);
-      searchDialog.close();
-      go(idx, !reduced.matches);
-      setTimeout(() => flashHits(idx, words), reduced.matches ? 150 : 900);
-    }
-    if (e.target === searchDialog) searchDialog.close();
-  });
   // Panel samping sampul (desktop): ringkasan isi buku + pintasan ke tur peta, kuis, dan pencarian.
   coverScene.insertAdjacentHTML(
     'beforeend',
@@ -1470,7 +1175,7 @@ function init() {
     if (!a) return;
     const k = a.dataset.aside;
     if (k === 'timeline') openTimeline();
-    else if (k === 'search') openSearch();
+    else if (k === 'search') window.__app.openSearch();
     else if (k === 'quiz')
       go(
         pages.findIndex(p => p.kind === 'quiz'),
@@ -1478,7 +1183,7 @@ function init() {
       );
     else if (k === 'tour') {
       document.querySelector('[data-open-map]').click();
-      runTour('start');
+      window.__app.runTour('start');
     }
   });
   // Galeri Jelajah: semua foto di halaman buku (kecuali sampul dan maskot) dalam satu kisi; ketuk untuk membuka halamannya.
@@ -1486,19 +1191,6 @@ function init() {
   const galleryItems = pages
     .map((p, i) => ({ p, i }))
     .filter(({ p }) => p.image && !['cover', 'intro'].includes(p.kind));
-  function openGallery() {
-    const g = $('#galleryGrid');
-    if (!g.childElementCount)
-      g.innerHTML = galleryItems
-        .map(
-          ({ p, i }) =>
-            `<li><button type="button" data-gallery-page="${i}"><img src="${escape(p.image)}" alt="${escape(p.imageAlt || p.imageCaption || p.label || '')}" loading="lazy"><span class="g-cap">${escape(p.imageCaption || p.caption || p.label || '')}</span><span class="g-meta">hlm ${i}${p.imageCredit ? ' · foto: ' + escape(p.imageCredit) : ''}</span></button></li>`
-        )
-        .join('');
-    galleryDialog.showModal();
-  }
-  $('#galleryButton').onclick = openGallery;
-  $('#closeGallery').onclick = () => galleryDialog.close();
 
   const tlD = $('#timelineDialog'),
     tlEvents = [
@@ -2117,157 +1809,6 @@ function init() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') glTip.hidden = true;
   });
-  const lb = $('#lightbox');
-  setTimeout(() => {
-    const set = new Set(galleryItems.map(x => x.i + '|' + x.p.image));
-    book.querySelectorAll('.book-page').forEach((pg, pi) =>
-      pg.querySelectorAll('img').forEach(im => {
-        if (set.has(pi + '|' + im.getAttribute('src'))) {
-          im.dataset.zoomable = '1';
-          im.title = 'Ketuk untuk memperbesar';
-        }
-      })
-    );
-  }, 0);
-  let lbI = 0;
-  function showLb(n) {
-    lbI = (n + galleryItems.length) % galleryItems.length;
-    const { p, i } = galleryItems[lbI],
-      im = $('#lbImg');
-    lb.classList.remove('zoom');
-    $('#lbZoom').textContent = 'Perbesar';
-    im.src = p.image;
-    im.alt = p.imageAlt || p.imageCaption || p.label || '';
-    $('#lbCap').textContent = p.imageCaption || p.caption || p.label || '';
-    $('#lbMeta').textContent =
-      `hlm ${i} · ${lbI + 1} dari ${galleryItems.length}${p.imageCredit ? ' · foto: ' + p.imageCredit : ''}`;
-    $('#lbStage').scrollTo(0, 0);
-  }
-  let lbT = null;
-  function lbStop() {
-    clearInterval(lbT);
-    lbT = null;
-    const b = $('#lbPlay');
-    b.textContent = '▶ Putar';
-    b.setAttribute('aria-pressed', 'false');
-  }
-  function lbTick() {
-    clearInterval(lbT);
-    lbT = setInterval(() => showLb(lbI + 1), 5000);
-  }
-  $('#lbPlay').onclick = () => {
-    if (lbT) {
-      lbStop();
-      return;
-    }
-    const b = $('#lbPlay');
-    b.textContent = '❚❚ Jeda';
-    b.setAttribute('aria-pressed', 'true');
-    lb.classList.remove('zoom');
-    $('#lbZoom').textContent = 'Perbesar';
-    showLb(lbI + 1);
-    lbTick();
-  };
-  function openLb(n) {
-    showLb(n);
-    if (!lb.open) lb.showModal();
-  }
-  function lbZoom() {
-    if (lbT) lbStop();
-    const z = lb.classList.toggle('zoom');
-    $('#lbZoom').textContent = z ? 'Perkecil' : 'Perbesar';
-  }
-  $('#lbPrev').onclick = () => {
-    showLb(lbI - 1);
-    if (lbT) lbTick();
-  };
-  $('#lbNext').onclick = () => {
-    showLb(lbI + 1);
-    if (lbT) lbTick();
-  };
-  lb.addEventListener('close', lbStop);
-  $('#lbClose').onclick = () => lb.close();
-  $('#lbZoom').onclick = lbZoom;
-  $('#lbImg').onclick = lbZoom;
-  $('#lbGo').onclick = () => {
-    const i = galleryItems[lbI].i;
-    lb.close();
-    galleryDialog.close();
-    go(i, !reduced.matches);
-  };
-  lb.addEventListener('click', e => {
-    if (e.target === lb) lb.close();
-  });
-  lb.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') showLb(lbI + 1);
-    if (e.key === 'ArrowLeft') showLb(lbI - 1);
-  });
-  let lx = null;
-  $('#lbStage').addEventListener(
-    'touchstart',
-    e => {
-      lx = lb.classList.contains('zoom') ? null : e.touches[0].clientX;
-    },
-    { passive: true }
-  );
-  $('#lbStage').addEventListener('touchend', e => {
-    if (lx == null) return;
-    const d = e.changedTouches[0].clientX - lx;
-    if (Math.abs(d) > 60) showLb(lbI + (d < 0 ? 1 : -1));
-    lx = null;
-  });
-  document.addEventListener('click', e => {
-    const im = e.target.closest('.book-page img');
-    if (!im || im.closest('.cover-art,.cover-logos,.cover-aside') || flip.getState() !== 'read') return;
-    const pg = im.closest('.book-page'),
-      pi = [...book.querySelectorAll('.book-page')].indexOf(pg),
-      k = galleryItems.findIndex(x => x.i === pi && im.getAttribute('src') === x.p.image);
-    if (k < 0) return;
-    e.preventDefault();
-    openLb(k);
-  });
-  galleryDialog.addEventListener('click', e => {
-    const b = e.target.closest('[data-gallery-page]');
-    if (b) {
-      const k = galleryItems.findIndex(x => x.i === +b.dataset.galleryPage);
-      openLb(k < 0 ? 0 : k);
-    } else if (e.target === galleryDialog) galleryDialog.close();
-  });
-  const mapDialog = $('#mapDialog'),
-    mapStage = $('#mapStage'),
-    mapImage = $('#mapImage');
-  let mapZoom = 1;
-  function setMapZoom(value) {
-    mapZoom = Math.max(1, Math.min(4, value));
-    $('#mapFrame').style.width = mapZoom * 100 + '%';
-    $('#mapZoomLabel').textContent = Math.round(mapZoom * 100) + '%';
-    $('#mapZoomOut').disabled = mapZoom === 1;
-    $('#mapZoomIn').disabled = mapZoom === 4;
-  }
-  document.addEventListener('click', e => {
-    const tour = e.target.closest('[data-tour]');
-    if (tour) runTour(tour.dataset.tour);
-    const spot = e.target.closest('.map-spot');
-    if (spot) showDistrict(spot.dataset.district);
-    if (e.target.closest('[data-open-map]')) {
-      const map = pages.find(p => p.kind === 'map');
-      mapImage.src = map.image;
-      mapImage.alt = map.imageAlt;
-      setMapZoom(1);
-      buildMapPins();
-      showDistrict(null);
-      drawRoute(-1);
-      mapDialog.showModal();
-      mapStage.scrollTop = mapStage.scrollLeft = 0;
-    }
-  });
-  $('#closeMap').onclick = () => mapDialog.close();
-  $('#mapZoomIn').onclick = () => setMapZoom(mapZoom + 0.5);
-  $('#mapZoomOut').onclick = () => setMapZoom(mapZoom - 0.5);
-  $('#mapZoomReset').onclick = () => {
-    setMapZoom(1);
-    mapStage.scrollTop = mapStage.scrollLeft = 0;
-  };
   const videoDialog = $('#videoDialog'),
     videoFrame = $('#videoFrame');
   const videoIds = new Set(pages.filter(p => p.kind === 'video').map(p => p.videoId));
@@ -2294,20 +1835,20 @@ function init() {
   };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('#contents').hidden) close();
-    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !searchDialog.open) {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !window.__app.searchDialog.open) {
       e.preventDefault();
-      openSearch();
+      window.__app.openSearch();
       return;
     }
     if (
       !$('#contents').hidden ||
       $('#about').open ||
-      searchDialog.open ||
+      window.__app.searchDialog.open ||
       galleryDialog.open ||
       gsD.open ||
       spD.open ||
-      lb.open ||
-      mapDialog.open ||
+      window.__app.lb.open ||
+      window.__app.mapDialog.open ||
       videoDialog.open ||
       /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) ||
       e.target.closest('.book-page button,.book-page a')
@@ -2623,6 +2164,18 @@ function init() {
     },
     get wrapText() {
       return wrapText;
+    },
+    get flip() {
+      return flip;
+    },
+    get galleryDialog() {
+      return galleryDialog;
+    },
+    get galleryItems() {
+      return galleryItems;
+    },
+    get stamps() {
+      return stamps;
     }
   };
   window.__siap = true;

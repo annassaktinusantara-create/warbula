@@ -18,7 +18,7 @@ Saat berpindah akun, unggah seluruh isi ZIP ke repositori akun teman. Penanda ba
 ## Mengembangkan isi
 
 - `content.js`: semua 32 halaman dan daftar bab. Edit judul, teks, catatan, dan status di sini.
-- `js/`: kode pembaca buku. `inti.js` memuat content.js dan membangun buku (init); di akhir init ia mengirim sinyal `warbula:siap` dan objek `window.__app` (variabel bersama). File fitur berjalan saat sinyal itu lewat `saatSiap(app => ...)`: `istilah.js`, `lencana.js`, `peta-halaman.js`, `jejak-baca.js`, `lencana-notifikasi.js`, `intip-dan-tab.js`, `catatan.js`, `mode-malam.js`, `mode-fokus.js`, `tampilan-hp.js`, `muat-teks.js`. Urutan dimuat diatur di index.html.
+- `js/`: kode pembaca buku. `inti.js` memuat content.js dan membangun buku (init); di akhir init ia mengirim sinyal `warbula:siap` dan objek `window.__app` (variabel bersama). File fitur berjalan saat sinyal itu lewat `saatSiap(app => ...)`: `peta.js`, `cari.js`, `galeri.js`, `istilah.js`, `lencana.js`, `peta-halaman.js`, `jejak-baca.js`, `lencana-notifikasi.js`, `intip-dan-tab.js`, `catatan.js`, `mode-malam.js`, `mode-fokus.js`, `tampilan-hp.js`, `muat-teks.js`. Urutan dimuat diatur di index.html.
 - `css/`: tampilan, dimuat berurutan 01..05 (yang belakangan menimpa yang lebih awal): `01-dasar.css` (desain dasar), `02-fitur-awal.css` (sesi 2-14), `03-fitur-tengah.css` (sesi 15-63), `04-tab-fokus-catatan.css` (sesi 64-86), `05-hp.css` (sesi 87-95, tampilan HP).
 - `assets/`: sampul dan dua logo dari pengguna. Tambahkan foto berizin di sini.
 - `index.html`: kerangka halaman dan metadata.
