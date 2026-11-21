@@ -641,6 +641,8 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 112 (uji akhir + build): build satu file 3,69 MB (18 skrip) diuji langsung di HP 390x844, tablet tegak 768x1024, tablet mendatar 1024x768, desktop 1366x768: tanpa error JS, tanpa rujukan file luar; Beranda tampil di tablet/desktop, tidak di HP. Perbaikan: titik interaktif Beranda meleset di build satu file karena cover.png dikecilkan ke 825x1100; koordinat kini diskalakan terhadap ukuran asli 1086x1448 (posisi build = situs). Belum diterbitkan sebagai artifact. Cache: menu-146.
 
+- Sesi 113 (terbit): seluruh isi naskah (content.js) dibaca ulang sebelum terbit; build dipindai: tanpa skrip/gaya/fetch dari luar, rujukan luar hanya tautan sumber Daftar Pustaka dan pemutar YouTube (youtube-nocookie). Artifact lama milik akun lain, jadi diterbitkan sebagai artifact baru (akun sekarang): https://claude.ai/artifact/3WPb5kiPGQMbKWhGvKEe8U (versi 1, 3,69 MB, privat; bagikan lewat menu Share di halaman). Untuk memperbarui: python build_single.py WARBULA-Buku-Navigasi _uji/warbula.html lalu publish file itu ke url di atas.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
