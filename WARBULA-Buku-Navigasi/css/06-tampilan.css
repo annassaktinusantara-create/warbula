@@ -1,0 +1,117 @@
+/* 06-tampilan.css — Tiga tampilan: HP, tablet, desktop.
+   <html data-tampilan="hp|tablet|desktop" data-orientasi="tegak|mendatar"> diatur skrip kecil di <head> index.html.
+   HP TIDAK disentuh di file ini (tampilan HP ada di 05-hp.css). Semua aturan di sini dibatasi
+   [data-tampilan='tablet'] atau [data-tampilan='desktop'].
+   Ukuran halaman: kanvas tetap 480x650; buku membesar dengan mengubah ukuran wadah #book.
+   Flipbook menampilkan SATU halaman bila lebar #book < 560px, dua halaman bila lebih. */
+
+/* ===================== TABLET (layar sentuh > 600px) ===================== */
+
+/* Target sentuh minimal 44px di dok alat dan tombol buku */
+html[data-tampilan='tablet'] .reader-tools .tool-buttons button {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+html[data-tampilan='tablet'] .reader-tools .tool-buttons button svg {
+  width: 18px;
+  height: 18px;
+}
+/* tombol bilah atas seukuran jari */
+html[data-tampilan='tablet'] .header-actions button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+}
+/* petunjuk keyboard tidak relevan di layar sentuh */
+html[data-tampilan='tablet'] .reader-tools .reading-hint,
+html[data-tampilan='tablet'] .reader-tools > p,
+html[data-tampilan='tablet'] .side-arrow {
+  display: none !important;
+}
+html[data-tampilan='tablet'] #pageSlider {
+  min-height: 30px;
+}
+
+/* --- Tablet tegak: satu halaman besar yang mengisi tinggi layar --- */
+html[data-tampilan='tablet'][data-orientasi='tegak'] main {
+  padding-top: 12px;
+}
+html[data-tampilan='tablet'][data-orientasi='tegak'] .book-scene {
+  max-width: 559px !important;
+}
+html[data-tampilan='tablet'][data-orientasi='tegak'] #book {
+  /* < 560px = satu halaman; tinggi = layar dikurangi bilah atas, tab bab, slider, dok */
+  max-width: 559px !important;
+  width: min(559px, calc((100dvh - 290px) * 0.7385)) !important;
+  height: calc(100dvh - 290px) !important;
+  max-height: 760px;
+  min-height: 0;
+  margin: 0 auto;
+}
+html[data-tampilan='tablet'][data-orientasi='tegak'] footer {
+  display: none;
+}
+/* dok alat: dua baris rapi bila tidak muat satu baris */
+html[data-tampilan='tablet'][data-orientasi='tegak'] .reader-tools .tool-buttons {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto;
+  border-radius: 26px;
+}
+
+/* --- Tablet mendatar: dua halaman seperti desktop, ruang dihemat --- */
+html[data-tampilan='tablet'][data-orientasi='mendatar'] footer {
+  display: none;
+}
+
+/* ===================== DESKTOP ===================== */
+
+/* Layar besar (mis. 1920x1080): buku ikut membesar, tidak terkunci 650px */
+@media (min-height: 900px) {
+  html[data-tampilan='desktop'] main {
+    max-width: 1440px;
+  }
+  html[data-tampilan='desktop'] .book {
+    height: min(867px, calc(100vh - 250px));
+  }
+  html[data-tampilan='desktop'] #book {
+    max-width: min(1280px, calc((100vh - 250px) * 1.4769)) !important;
+  }
+  html[data-tampilan='desktop'] .book-scene {
+    max-width: min(1380px, calc((100vh - 250px) * 1.4769 + 100px));
+  }
+}
+
+/* ===================== TABLET + DESKTOP ===================== */
+
+/* Pil "Istilah hari ini" tidak menimpa dok alat.
+   Tablet tegak: di bawah dok, rata kiri (ada ruang di sana).
+   Tablet mendatar + desktop: dok memenuhi lebar bawah, jadi pil pindah ke bilah atas, di ruang kosong
+   antara merek WARBULA dan judul. Merek mulai di max(24px, (lebar-1080)/2) dan lebarnya 168px. */
+html[data-tampilan='tablet'][data-orientasi='tegak'] .day-toast.dt-mini {
+  left: 16px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: none;
+}
+html[data-tampilan='tablet'][data-orientasi='mendatar'] .day-toast.dt-mini,
+html[data-tampilan='desktop'] .day-toast.dt-mini {
+  top: 14px;
+  bottom: auto;
+  left: calc(max(24px, (100vw - 1080px) / 2) + 188px);
+  transform: none;
+  max-width: 200px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  box-shadow: 0 2px 10px #0004;
+}
+html[data-tampilan='tablet'][data-orientasi='mendatar'] .day-toast.dt-mini .dt-top span,
+html[data-tampilan='desktop'] .day-toast.dt-mini .dt-top span {
+  font-size: 0; /* sembunyikan label "ISTILAH HARI INI", sisakan titik penanda */
+}
+html[data-tampilan='tablet'][data-orientasi='mendatar'] .day-toast.dt-mini strong,
+html[data-tampilan='desktop'] .day-toast.dt-mini strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

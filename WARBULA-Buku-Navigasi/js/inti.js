@@ -693,14 +693,17 @@ function init() {
     return;
   }
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  // Batas ukuran halaman: HP tetap 510x650; tablet dan desktop boleh lebih besar (ukuran sebenarnya
+  // tetap diatur lebar/tinggi wadah #book di CSS, ini hanya batas atas). Rasio kanvas 480:650 tetap.
+  const besar = window.tampilan && window.tampilan() !== 'hp';
   const flip = new St.PageFlip(book, {
     width: 480,
     height: 650,
     size: 'stretch',
     minWidth: 280,
-    maxWidth: 510,
+    maxWidth: besar ? 640 : 510,
     minHeight: 379,
-    maxHeight: 650,
+    maxHeight: besar ? 867 : 650,
     showCover: true,
     usePortrait: true,
     useMouseEvents: false,
