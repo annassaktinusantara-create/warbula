@@ -18,9 +18,10 @@ html[data-tampilan='tablet'] .reader-tools .tool-buttons button svg {
   height: 18px;
 }
 /* tombol bilah atas seukuran jari */
-html[data-tampilan='tablet'] .header-actions button {
-  width: 44px;
-  height: 44px;
+html[data-tampilan='tablet'] .topbar .header-icon,
+html[data-tampilan='tablet'] #aboutHeader {
+  width: 44px !important;
+  height: 44px !important;
   min-width: 44px;
 }
 /* petunjuk keyboard tidak relevan di layar sentuh */

@@ -629,11 +629,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 106 (permintaan pemilik: "setiap buka otomatis light mode"): mode malam tidak lagi menyala otomatis saat dibuka. Sebelumnya (sejak sesi 8) kunjungan pertama mengikuti tema gelap perangkat (prefers-color-scheme) dan pilihan terakhir diingat di localStorage warbula-malam; kini setiap buka selalu terang. Tombol bulan tetap menyalakan mode malam selama membaca; warbula-malam-pernah tetap dicatat untuk lencana. uji/gaya.py: keadaan malam kini dibuat dengan mengetuk tombol bulan. Diuji: tema gelap perangkat + bekas pilihan malam -> terang; ketuk bulan -> malam; muat ulang -> terang; perilaku 36/36. Cache: menu-138.
 
+- Sesi 107 (dasar tiga tampilan, lanjutan WIP sesi 105): <html data-tampilan="hp|tablet|desktop" data-orientasi="tegak|mendatar"> diatur skrip kecil di <head> (hp: lebar <=600 atau layar sentuh dengan sisi pendek <=500; tablet: layar sentuh lain atau jendela <900; desktop: sisanya); window.tampilan(). css/06-tampilan.css hanya berlaku untuk tablet/desktop. Tablet tegak: satu halaman besar (768x1024: 349 -> 542 px lebar halaman), dok dua baris, footer disembunyikan. Tablet: tombol header dan dok >=44 px, petunjuk keyboard dan panah samping disembunyikan. Tablet mendatar + desktop: pil Istilah hari ini pindah ke bilah atas (sebelumnya menimpa tombol Beranda/Bagikan). Desktop tinggi >=900: main 1440 px dan batas halaman flipbook dinaikkan (maxWidth 640/maxHeight 867 untuk non-HP), 1920x1080: 510 -> 613 px. HP terbukti tidak berubah (0/216 screenshot beda dari patokan sebelum WIP). Alat uji/tampilan.py: 11 ukuran (HP, HP mendatar, 5 tablet, 3 desktop, jendela sempit) mengukur jumlah/lebar halaman, gulir, tombol tertimpa, tombol <40 px. Rencana tampilan berikutnya (disetujui pemilik): bilah atas HP berornamen + pil Daftar Bab; mode baca desktop mengisi layar dengan navigasi di dalam buku; Beranda bergambar lebar + panel Daftar Bab; tablet tegak dengan laci. Cache: menu-139.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-138). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-139). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
