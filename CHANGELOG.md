@@ -627,11 +627,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 105 (pecah init() lanjutan, dipandu graph pengetahuan graphify; tampilan dan perilaku TIDAK berubah): tiga kelompok fitur yang menurut graph panggilan tidak saling bergantung dengan sisa init() dipindah ke file sendiri: js/peta.js (Peta Jelajah: kecamatan, tur terpandu, rute, zoom), js/cari.js (indeks, cuplikan, sorot hasil, pintasan /), js/galeri.js (Galeri + lightbox: putar, zoom, geser). Alat baru _alat/move2.cjs memindah per rentang baris dengan analisis scope; nama yang dipindah tetapi masih dipakai inti (runTour, mapDialog, openSearch, searchDialog, lb) diekspor lewat Object.assign(app, {...}) dan dirujuk inti sebagai window.__app.<nama> (hanya di dalam handler, sesudah sinyal siap). galleryItems/galleryDialog tetap di inti karena dipakai juga permainan Tebak Foto; objek app mendapat getter baru flip, galleryDialog, galleryItems, stamps. inti.js 2630 -> 2183 baris. uji/perilaku.py jadi 36 pemeriksaan (tambah: peta 19 kecamatan, tur, kecamatan->bab, zoom 150%, tombol /, cari fosil, ketuk hasil + sorot, galeri, lightbox buka/berikutnya/Escape); 36/36 sama di versi sebelum dan sesudah. Screenshot 0/504 beda dari patokan baru (keadaan sesudah WIP tiga tampilan). graphify-out/ (cache graphify) masuk .gitignore. Berikutnya menurut graph: Dengarkan (ganti panggilan dari render() dengan sinyal warbula:halaman), data lencana sebagai modul bersama, lalu Kuis + Kartu. Cache: menu-137.
 
+- Sesi 106 (permintaan pemilik: "setiap buka otomatis light mode"): mode malam tidak lagi menyala otomatis saat dibuka. Sebelumnya (sejak sesi 8) kunjungan pertama mengikuti tema gelap perangkat (prefers-color-scheme) dan pilihan terakhir diingat di localStorage warbula-malam; kini setiap buka selalu terang. Tombol bulan tetap menyalakan mode malam selama membaca; warbula-malam-pernah tetap dicatat untuk lencana. uji/gaya.py: keadaan malam kini dibuat dengan mengetuk tombol bulan. Diuji: tema gelap perangkat + bekas pilihan malam -> terang; ketuk bulan -> malam; muat ulang -> terang; perilaku 36/36. Cache: menu-138.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-137). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-138). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

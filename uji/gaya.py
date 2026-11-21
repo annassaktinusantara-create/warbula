@@ -19,8 +19,8 @@ SIZES = [('hp360', 360, 640, 1), ('hp390', 390, 844, 1), ('hp412', 412, 915, 1),
 PAGES = [0, 1, 2, 3, 4, 6, 9, 20, 33, 45, 60, 66, 69, 70, 71]
 # keadaan tambahan: (nama, halaman, localStorage tambahan, js yang dijalankan setelah muat)
 EXTRA = [
-    ('malam', 6, {'warbula-malam': '1'}, ''),
-    ('malam-sampul', 0, {'warbula-malam': '1'}, ''),
+    ('malam', 6, {}, "document.getElementById('nightButton').click()"),
+    ('malam-sampul', 0, {}, "document.getElementById('nightButton').click()"),
     ('fokus', 6, {'warbula-fokus': '1'}, ''),
     ('isi', 6, {}, "document.getElementById('openContents').click()"),
     ('cari', 6, {}, "document.getElementById('searchButton').click();const i=document.getElementById('searchInput');i.value='fosil';i.dispatchEvent(new Event('input',{bubbles:true}))"),
