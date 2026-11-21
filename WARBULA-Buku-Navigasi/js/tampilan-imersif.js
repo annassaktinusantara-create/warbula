@@ -1,5 +1,5 @@
 'use strict';
-/* Mode baca imersif (desktop + tablet mendatar), sesuai mockup pemilik:
+/* Mode baca imersif (desktop + tablet), sesuai mockup pemilik:
    saat buku dibuka (bukan sampul), bilah atas, tab bab, dok alat, dan footer disembunyikan; buku mengisi layar.
    <html data-layar="sampul|baca"> diperbarui tiap pindah halaman.
    <html data-alat> memunculkan bilah atas + dok sebagai lapisan (tombol "Alat", kursor di tepi atas, Esc menutup).
@@ -7,7 +7,7 @@
 saatSiap(app => {
   const d = document.documentElement;
   const aktif = () =>
-    d.dataset.tampilan === 'desktop' || (d.dataset.tampilan === 'tablet' && d.dataset.orientasi === 'mendatar');
+    d.dataset.tampilan === 'desktop' || d.dataset.tampilan === 'tablet';
   const tutup = () => d.removeAttribute('data-alat');
 
   function sync() {

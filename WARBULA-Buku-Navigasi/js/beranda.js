@@ -1,5 +1,5 @@
 'use strict';
-/* Beranda (mockup pemilik) untuk desktop + tablet mendatar: pengganti sampul buku.
+/* Beranda (mockup pemilik) untuk desktop + tablet: pengganti sampul buku.
    Ilustrasi selebar layar dengan judul, navigasi pil (Beranda, Galeri, Acak, Lini Masa), titik interaktif ke bab,
    dan panel kanan: ikon alat, Daftar Bab dengan kemajuan baca, tombol Lanjut Membaca.
    <html data-beranda> = Beranda terbuka. Tampil saat dibuka dan saat buku kembali ke sampul (halaman 0).
@@ -8,7 +8,7 @@
 saatSiap(app => {
   const d = document.documentElement;
   const aktif = () =>
-    d.dataset.tampilan === 'desktop' || (d.dataset.tampilan === 'tablet' && d.dataset.orientasi === 'mendatar');
+    d.dataset.tampilan === 'desktop' || d.dataset.tampilan === 'tablet';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const ch = n => app.chapters.find(c => c.number === n);
   const IC = {
