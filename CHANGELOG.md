@@ -661,11 +661,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 122 (tangkapan layar pemilik): (1) tombol Menu menyala menonjol keluar dari navigasi tengah di banyak halaman (huruf Georgia di Windows lebih tinggi; tinggi #navTengah dulu dikunci = tinggi navigasi halaman): kini height:auto + min-height, dipusatkan pada baris navigasi halaman (translate -50%,-50%); diuji juga dengan huruf diperbesar. (2) Panah kiri/kanan di luar buku (.side-arrow) disembunyikan di desktop/tablet mode baca. (3) Tombol zoom #zoomBuku "100%/90%" di samping tombol Alat: mengalikan --tinggi-buku dengan --zoom-buku (1 atau 0,9), flipbook dihitung ulang lewat event resize; selalu 100% setiap dibuka (tidak disimpan). Buku + status diletakkan di tengah vertikal (main padding-top dihitung). Diukur 1680x896: halaman 614x832 -> 553x749 di 90%; 1366: 520x704 -> 468x634; 1024: 452 -> 407; tanpa gulir. Perilaku 48/48. Artifact versi 9. Cache: menu-156.
 
+- Sesi 123 (tangkapan layar pemilik: Daftar Bab Beranda jangan ada scroll): .br-bab kini overflow hidden + flex kolom; 16 baris berbagi tinggi panel (button max 44 px); <=760 px tinggi: huruf diperkecil; <=640 px: keterangan "Halaman N" disembunyikan. Tablet tegak: grid 2 kolom x 8 baris berbagi tinggi. Diukur 1280x720 (baris 32 px), 1366x768 (35), 1680x896 (43), 1920x1080 (55), 1024x768, 1180x820, 768x1024: gulir 0, semua baris di dalam, tidak tumpang tindih. Perilaku 48/48. Artifact versi 10. Cache: menu-157.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-156). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-157). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
