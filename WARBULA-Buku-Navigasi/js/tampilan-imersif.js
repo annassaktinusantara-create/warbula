@@ -49,6 +49,31 @@ saatSiap(app => {
     if (e.key === 'Escape' && d.hasAttribute('data-alat') && !document.querySelector('dialog[open]')) tutup();
   });
 
+  // Satu navigasi di tengah bawah bentangan buku (komentar pemilik), menggantikan navigasi di tiap halaman
+  // pada desktop/tablet mendatar. Diletakkan di dalam #book agar gaya `#book .page-nav` dan pembaruan status
+  // tombol (nonaktif, "bab berikutnya") dari inti.js ikut berlaku; klik ditangani lewat data-book-action.
+  const book = document.getElementById('book');
+  let navTengah = null;
+  function pasangNav() {
+    const contoh = [...book.querySelectorAll('.book-page .page-nav')].find(n => n.offsetParent);
+    if (!contoh) return;
+    if (!navTengah) {
+      navTengah = contoh.cloneNode(true);
+      navTengah.id = 'navTengah';
+      navTengah.setAttribute('aria-label', 'Navigasi buku');
+      book.append(navTengah);
+    }
+    // sejajarkan dengan baris navigasi halaman yang tampak
+    const b = book.getBoundingClientRect(),
+      r = contoh.getBoundingClientRect();
+    navTengah.style.top = r.top - b.top + 'px';
+    navTengah.style.height = r.height + 'px';
+  }
+  const nanti = () => requestAnimationFrame(() => requestAnimationFrame(pasangNav));
+  document.addEventListener('warbula:halaman', nanti);
+  new ResizeObserver(nanti).observe(book);
+
   document.addEventListener('warbula:halaman', sync);
   sync();
+  nanti();
 });

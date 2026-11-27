@@ -857,3 +857,35 @@ html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] main {
     animation-duration: 3.8s;
   }
 }
+
+/* Satu navigasi di tengah bawah bentangan buku (desktop + tablet mendatar; komentar pemilik).
+   Navigasi di tiap halaman disembunyikan; nomor halaman tetap. Lihat js/tampilan-imersif.js. */
+#book #navTengah {
+  display: none !important; /* HP dan tablet tegak: tetap navigasi per halaman */
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
+  #book
+  .book-page
+  .page-nav {
+  visibility: hidden;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
+  #book
+  #navTengah {
+  display: flex !important;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: max-content;
+  min-width: 360px;
+  margin: 0;
+  box-shadow: 0 6px 18px -10px #234b3d99;
+}
+/* nomor halaman kiri pindah ke pojok luar agar tidak tertutup navigasi tengah (seperti mockup) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
+  #book
+  .book-page.--left
+  .folio {
+  flex-direction: row-reverse;
+}
