@@ -653,11 +653,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 118 (komentar pemilik: bilah atas di mode baca jangan muncul saat didekati kursor): pemicu kursor di tepi atas (mousemove clientY < 8) dihapus dari js/tampilan-imersif.js beserta fungsi aktif() yang jadi tak terpakai; bilah atas + dok hanya muncul lewat tombol Alat (tutup: klik di luar / Esc). Diuji: kursor ke tepi atas tidak memunculkan bilah, klik Alat memunculkan; perilaku 48/48. Artifact versi 5. Cache: menu-151.
 
+- Sesi 119 (komentar pemilik: "bawah navigasi juga sama", Mode Fokus): di desktop/tablet, pil Mode Fokus tidak lagi muncul sendiri (peek() di js/mode-fokus.js hanya untuk HP: kursor/ketukan di tepi atas, panah, saat masuk fokus) dan Rel Bab di bawah disembunyikan; keduanya tampil hanya bila <html data-alat> (tombol Alat). HP tidak berubah. Diuji 1366x768 (kursor di atas: pil/rel tidak tampil; klik Alat: tampil) dan 390x844 (rel tetap tampil); perilaku 48/48. Artifact versi 6. Cache: menu-152.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-151). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-152). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

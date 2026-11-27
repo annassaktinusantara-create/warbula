@@ -34,6 +34,8 @@
     setTimeout(() => window.dispatchEvent(new Event('resize')), 420);
   };
   function peek(ms) {
+    // desktop/tablet: pil hanya muncul lewat tombol Alat (komentar pemilik), tidak saat kursor/ketukan
+    if (document.documentElement.dataset.tampilan !== 'hp') return;
     pill.classList.add('show');
     clearTimeout(hideT);
     hideT = setTimeout(() => pill.classList.remove('show'), ms || 2600);

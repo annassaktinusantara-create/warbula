@@ -889,3 +889,13 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mend
   .folio {
   flex-direction: row-reverse;
 }
+
+/* Mode Fokus di desktop/tablet: pil atas dan Rel Bab bawah hanya muncul lewat tombol Alat (komentar pemilik) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']):not([data-alat]) body.fokus .rel-bab {
+  display: none !important;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-alat] body.fokus .fokus-pill {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
