@@ -257,7 +257,7 @@ html[data-tampilan='hp'][data-orientasi='tegak'] #bookmark {
 }
 html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] {
   /* dibatasi tinggi layar DAN lebar layar (rasio dua halaman 1,4769), agar wadah = ukuran halaman */
-  --tinggi-buku: min(867px, calc(100vh - 64px), calc((100vw - 120px) / 1.4769));
+  --tinggi-buku: calc(min(867px, calc(100vh - 64px), calc((100vw - 120px) / 1.4769)) * var(--zoom-buku, 1));
 }
 html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca']
   :is(#tabRail, footer, .day-toast) {
@@ -804,7 +804,7 @@ html[data-tampilan='tablet'][data-orientasi='tegak'] .br-art {
   object-position: 50% 70%;
 }
 html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] {
-  --tinggi-buku: min(757px, calc(100vh - 70px), calc((100vw - 40px) / 0.7385));
+  --tinggi-buku: calc(min(757px, calc(100vh - 70px), calc((100vw - 40px) / 0.7385)) * var(--zoom-buku, 1));
 }
 html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] #book {
   width: calc(var(--tinggi-buku) * 0.7385) !important;
@@ -943,4 +943,67 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider:focus-v
 }
 html:is([data-tampilan='desktop'], [data-tampilan='tablet']) .reader-controls .progress-area span {
   color: #2e4a3c;
+}
+
+/* Navigasi tengah: tinggi mengikuti isi (tombol Menu menyala tidak menonjol keluar), dipusatkan pada baris
+   navigasi halaman (top diatur JS di titik tengahnya) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
+  #book
+  #navTengah {
+  height: auto !important;
+  padding: 4px 14px;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+/* panah kiri/kanan di luar buku dihilangkan: navigasi cukup di dalam buku (komentar pemilik) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] .side-arrow {
+  display: none !important;
+}
+/* tombol zoom buku 100% / 90% di samping tombol Alat */
+#zoomBuku {
+  display: none;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca']:not([data-beranda])
+  #zoomBuku {
+  position: fixed;
+  top: 12px;
+  right: 104px;
+  z-index: 71;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #cfd8bb;
+  background: linear-gradient(#fffdf4, #f1f2e0);
+  box-shadow: 0 4px 14px -6px #234b3d66;
+  color: #234b3d;
+  font:
+    700 13px/1 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+html[data-tampilan='tablet'][data-layar='baca'] #zoomBuku {
+  min-height: 44px;
+  right: 108px;
+}
+#zoomBuku[aria-pressed='true'] {
+  background: #234b3d;
+  color: #fff8e6;
+  border-color: #234b3d;
+}
+#zoomBuku:focus-visible {
+  outline: 3px solid #d9a427;
+  outline-offset: 2px;
+}
+html[data-malam] #zoomBuku {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* buku + status selalu di tengah layar secara vertikal (terlihat saat zoom 90%) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
+  main {
+  padding-top: max(12px, calc((100vh - var(--tinggi-buku) - 52px) / 2)) !important;
 }

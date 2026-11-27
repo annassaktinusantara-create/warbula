@@ -25,6 +25,32 @@ saatSiap(app => {
     d.toggleAttribute('data-alat');
   };
   document.body.append(btn);
+
+  // Zoom buku 100% / 90% di samping tombol Alat (komentar pemilik); selalu mulai 100% setiap dibuka
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  zoom.id = 'zoomBuku';
+  let kecil = false;
+  function pasangZoom() {
+    d.style.setProperty('--zoom-buku', kecil ? '0.9' : '1');
+    zoom.textContent = kecil ? '90%' : '100%';
+    zoom.setAttribute(
+      'aria-label',
+      'Ukuran buku ' + zoom.textContent + ', ketuk untuk ' + (kecil ? '100%' : '90%')
+    );
+    zoom.setAttribute('aria-pressed', String(kecil));
+    // flipbook menghitung ulang ukurannya saat jendela berubah ukuran
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 150);
+  }
+  zoom.onclick = e => {
+    e.stopPropagation();
+    kecil = !kecil;
+    pasangZoom();
+  };
+  document.body.append(zoom);
+  zoom.textContent = '100%';
+  zoom.setAttribute('aria-label', 'Ukuran buku 100%, ketuk untuk 90%');
   new MutationObserver(() => btn.setAttribute('aria-expanded', String(d.hasAttribute('data-alat')))).observe(
     d,
     {
@@ -61,8 +87,9 @@ saatSiap(app => {
     // sejajarkan dengan baris navigasi halaman yang tampak
     const b = book.getBoundingClientRect(),
       r = contoh.getBoundingClientRect();
-    navTengah.style.top = r.top - b.top + 'px';
-    navTengah.style.height = r.height + 'px';
+    // dipusatkan pada baris navigasi halaman; tinggi tidak dikunci agar tombol Menu yang menyala tetap di dalam
+    navTengah.style.top = r.top - b.top + r.height / 2 + 'px';
+    navTengah.style.minHeight = r.height + 'px';
   }
   const nanti = () => requestAnimationFrame(() => requestAnimationFrame(pasangNav));
   document.addEventListener('warbula:halaman', nanti);

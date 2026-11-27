@@ -659,11 +659,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 121 (komentar pemilik: navigasi buku "rapi masuk kolom" di semua mode): tombol nonaktif di .page-nav dulu visibility:hidden (kolomnya tetap terpakai, tombol tersisa tidak di tengah); kini display:none (05-hp.css) dan garis pemisah di sebelahnya ikut display:none (inti.js, sebelumnya style.visibility). Diukur dengan _alat/navcek.py di 1366 (navTengah), 1024, 768x1024, 390, 360 untuk 3 tombol, 2 tombol, dan Menu menyala: selisih ruang kiri-kanan 0 px, tidak ada yang keluar bingkai. Berlaku juga di HP (screenshot halaman dengan tombol nonaktif berubah, disengaja). Perilaku 48/48. Artifact versi 8. Cache: menu-154.
 
+- Sesi 122 (tangkapan layar pemilik): (1) tombol Menu menyala menonjol keluar dari navigasi tengah di banyak halaman (huruf Georgia di Windows lebih tinggi; tinggi #navTengah dulu dikunci = tinggi navigasi halaman): kini height:auto + min-height, dipusatkan pada baris navigasi halaman (translate -50%,-50%); diuji juga dengan huruf diperbesar. (2) Panah kiri/kanan di luar buku (.side-arrow) disembunyikan di desktop/tablet mode baca. (3) Tombol zoom #zoomBuku "100%/90%" di samping tombol Alat: mengalikan --tinggi-buku dengan --zoom-buku (1 atau 0,9), flipbook dihitung ulang lewat event resize; selalu 100% setiap dibuka (tidak disimpan). Buku + status diletakkan di tengah vertikal (main padding-top dihitung). Diukur 1680x896: halaman 614x832 -> 553x749 di 90%; 1366: 520x704 -> 468x634; 1024: 452 -> 407; tanpa gulir. Perilaku 48/48. Artifact versi 9. Cache: menu-156.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-154). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-156). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
