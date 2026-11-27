@@ -922,7 +922,7 @@ html[data-malam] .topbar .header-icon {
 }
 /* Sesi 95d: tombol "Bab berikut" dihapus; di akhir bab tombol Menu menyala dengan tulisan kecil "bab berikutnya"; teks Lanjut yang nonaktif kini terbaca */
 #book .page-nav button:disabled {
-  visibility: hidden;
+  display: none; /* dilepas dari baris (bukan sekadar tak terlihat) agar tombol yang tersisa di tengah */
 }
 #book .nav-text {
   display: flex;

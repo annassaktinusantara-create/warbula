@@ -657,11 +657,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 120 (komentar pemilik: slider halaman desktop/tablet disamakan dengan HP): #pageSlider di desktop/tablet memakai gaya slider bambu HP (track 9 px repeating-linear-gradient hijau beruas, kenop 26 px radial hijau berbingkai #e9dcae, area sentuh 30 px, status #2e4a3c). Diperiksa visual 1366, 768, 390; perilaku 48/48. Artifact versi 7. Cache: menu-153.
 
+- Sesi 121 (komentar pemilik: navigasi buku "rapi masuk kolom" di semua mode): tombol nonaktif di .page-nav dulu visibility:hidden (kolomnya tetap terpakai, tombol tersisa tidak di tengah); kini display:none (05-hp.css) dan garis pemisah di sebelahnya ikut display:none (inti.js, sebelumnya style.visibility). Diukur dengan _alat/navcek.py di 1366 (navTengah), 1024, 768x1024, 390, 360 untuk 3 tombol, 2 tombol, dan Menu menyala: selisih ruang kiri-kanan 0 px, tidak ada yang keluar bingkai. Berlaku juga di HP (screenshot halaman dengan tombol nonaktif berubah, disengaja). Perilaku 48/48. Artifact versi 8. Cache: menu-154.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-153). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-154). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

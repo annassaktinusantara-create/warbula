@@ -826,11 +826,12 @@ function init() {
     book.querySelectorAll('[data-book-action=prev]').forEach(b => {
       const d = first <= activeRange.start;
       b.disabled = d;
-      if (b.nextElementSibling) b.nextElementSibling.style.visibility = d ? 'hidden' : '';
+      // tombol nonaktif dan garis pemisahnya dilepas dari baris agar tombol yang tersisa tetap di tengah
+      if (b.nextElementSibling) b.nextElementSibling.style.display = d ? 'none' : '';
     });
     book.querySelectorAll('[data-book-action=next]').forEach(b => {
       b.disabled = atEnd;
-      if (b.previousElementSibling) b.previousElementSibling.style.visibility = atEnd ? 'hidden' : '';
+      if (b.previousElementSibling) b.previousElementSibling.style.display = atEnd ? 'none' : '';
       b.classList.remove('next-chapter');
       b.firstElementChild.textContent = 'Lanjut';
       b.setAttribute('aria-label', atEnd ? 'Akhir bab ini' : 'Lanjut ke halaman berikutnya');
