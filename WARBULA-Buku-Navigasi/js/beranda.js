@@ -7,9 +7,9 @@
    Titik interaktif hanya untuk tautan yang ada dasarnya di naskah (content.js). */
 saatSiap(app => {
   const d = document.documentElement;
-  const aktif = () =>
-    d.dataset.tampilan === 'desktop' || d.dataset.tampilan === 'tablet';
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const aktif = () => d.dataset.tampilan === 'desktop' || d.dataset.tampilan === 'tablet';
+  const esc = s =>
+    String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const ch = n => app.chapters.find(c => c.number === n);
   const IC = {
     cari: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
@@ -86,7 +86,10 @@ saatSiap(app => {
     const ps = app.chapters.map(c => c.page - 1),
       total = app.pages.length - 1,
       persen = Math.round((dibaca.size / total) * 100);
-    const kini = last >= 3 ? app.chapters.findIndex((c, i) => last >= ps[i] && (i === ps.length - 1 || last < ps[i + 1])) : -1;
+    const kini =
+      last >= 3
+        ? app.chapters.findIndex((c, i) => last >= ps[i] && (i === ps.length - 1 || last < ps[i + 1]))
+        : -1;
     list.innerHTML = app.chapters
       .map((c, i) => {
         const a = ps[i],
@@ -101,7 +104,9 @@ saatSiap(app => {
       .join('');
     const res = last >= 3;
     lanjut.dataset.page = res ? last + 1 : 3; // data-page = indeks + 1
-    lanjut.querySelector('span').innerHTML = res ? `Lanjut Membaca <small>Halaman ${last}</small>` : 'Mulai Menjelajah <small>12 bab · peta · kuis</small>';
+    lanjut.querySelector('span').innerHTML = res
+      ? `Lanjut Membaca <small>Halaman ${last}</small>`
+      : 'Mulai Menjelajah <small>12 bab · peta · kuis</small>';
   }
   // posisi titik mengikuti potongan gambar (object-fit: cover)
   function tata() {
@@ -110,7 +115,9 @@ saatSiap(app => {
       iw = art.naturalWidth || 1086,
       ih = art.naturalHeight || 1448;
     const s = Math.max(W / iw, H / ih),
-      pos = getComputedStyle(art).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+      pos = getComputedStyle(art)
+        .objectPosition.split(' ')
+        .map(v => parseFloat(v) / 100);
     const ox = (W - iw * s) * pos[0],
       oy = (H - ih * s) * pos[1];
     const k = iw / 1086; // koordinat TITIK mengacu ke cover.png asli 1086x1448; build satu file mengecilkannya

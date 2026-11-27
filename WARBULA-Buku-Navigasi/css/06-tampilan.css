@@ -202,7 +202,10 @@ html[data-tampilan='hp'][data-orientasi='tegak'] #openContents > svg:not(.dbab-i
 }
 html[data-tampilan='hp'][data-orientasi='tegak'] #openContents .dbab-label {
   display: inline;
-  font: 600 13.5px/1 Georgia, 'Times New Roman', serif;
+  font:
+    600 13.5px/1 Georgia,
+    'Times New Roman',
+    serif;
   color: #1f4235;
   white-space: nowrap;
 }
@@ -322,7 +325,9 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] 
   background: linear-gradient(#fffdf4, #f1f2e0);
   box-shadow: 0 4px 14px -6px #234b3d66;
   color: #234b3d;
-  font: 600 13px/1 Georgia, serif;
+  font:
+    600 13px/1 Georgia,
+    serif;
   cursor: pointer;
 }
 html[data-tampilan='tablet'][data-layar='baca'] #bukaAlat {
@@ -414,7 +419,9 @@ html[data-beranda] :is(#bukaAlat, .day-toast, .trail-pill, #badgeToast) {
   border-radius: 999px;
   background: #1f4a3a;
   color: #fff8e6;
-  font: 700 15px/1 Georgia, serif;
+  font:
+    700 15px/1 Georgia,
+    serif;
   letter-spacing: 0.12em;
   box-shadow: 0 4px 12px -4px #0006;
 }
@@ -435,7 +442,9 @@ html[data-beranda] :is(#bukaAlat, .day-toast, .trail-pill, #badgeToast) {
   padding: 9px 18px;
   min-height: 38px;
   border-radius: 999px;
-  font: 500 14px/1 system-ui, sans-serif;
+  font:
+    500 14px/1 system-ui,
+    sans-serif;
   color: #2f4f3c;
   cursor: pointer;
 }
@@ -461,7 +470,10 @@ html[data-tampilan='tablet'] .br-nav button {
 }
 .br-judul h1 {
   margin: 0;
-  font: 700 clamp(40px, 6.4vw, 92px) / 1.02 Georgia, 'Times New Roman', serif;
+  font:
+    700 clamp(40px, 6.4vw, 92px) / 1.02 Georgia,
+    'Times New Roman',
+    serif;
   text-shadow: 0 2px 0 #fff8e6aa;
 }
 .br-judul h1 span::before,
@@ -474,7 +486,9 @@ html[data-tampilan='tablet'] .br-nav button {
 }
 .br-judul p {
   margin: 10px 0 0;
-  font: italic 400 clamp(16px, 1.5vw, 22px) / 1.2 Georgia, serif;
+  font:
+    italic 400 clamp(16px, 1.5vw, 22px) / 1.2 Georgia,
+    serif;
   color: #2f4a3c;
 }
 .br-titik {
@@ -523,7 +537,9 @@ html[data-tampilan='tablet'] .br-nav button {
   border-radius: 999px;
   background: #1f4a3a;
   color: #fff8e6;
-  font: 600 13px/1 Georgia, serif;
+  font:
+    600 13px/1 Georgia,
+    serif;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s;
@@ -576,7 +592,9 @@ html[data-tampilan='tablet'] .br-spot span {
 .br-panel h2 {
   margin: 20px 0 10px;
   text-align: center;
-  font: 700 24px/1.1 Georgia, serif;
+  font:
+    700 24px/1.1 Georgia,
+    serif;
 }
 .br-bab {
   list-style: none;
@@ -656,7 +674,9 @@ html[data-tampilan='tablet'] .br-spot span {
 }
 .br-bab b {
   grid-row: 1 / span 2;
-  font: 600 19px/1 Georgia, serif;
+  font:
+    600 19px/1 Georgia,
+    serif;
   text-align: right;
   color: #6d7d63;
 }
@@ -666,14 +686,18 @@ html[data-tampilan='tablet'] .br-spot span {
   font-weight: 700;
 }
 .br-nama {
-  font: 500 13.5px/1.2 system-ui, sans-serif;
+  font:
+    500 13.5px/1.2 system-ui,
+    sans-serif;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .br-bab small {
   grid-column: 2;
-  font: 600 11.5px/1.2 system-ui, sans-serif;
+  font:
+    600 11.5px/1.2 system-ui,
+    sans-serif;
   color: #4f7a3a;
 }
 .br-lanjut {
@@ -688,14 +712,18 @@ html[data-tampilan='tablet'] .br-spot span {
   border-radius: 999px;
   background: linear-gradient(#2b5e49, #1f4a3a);
   color: #fff8e6;
-  font: 700 16px/1.15 Georgia, serif;
+  font:
+    700 16px/1.15 Georgia,
+    serif;
   text-align: left;
   cursor: pointer;
   box-shadow: 0 8px 20px -8px #1f4a3acc;
 }
 .br-lanjut small {
   display: block;
-  font: 500 12px/1.2 system-ui, sans-serif;
+  font:
+    500 12px/1.2 system-ui,
+    sans-serif;
   opacity: 0.85;
 }
 .br-lanjut svg {

@@ -1,0 +1,12 @@
+{
+  "name": "warbula",
+  "private": true,
+  "description": "WARBULA - buku saku digital Kebudayaan Ngawi (alat pengembangan saja; situsnya statis tanpa build)",
+  "scripts": {
+    "rapikan": "prettier --write .",
+    "cek-rapi": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.3.3"
+  }
+}

@@ -643,6 +643,8 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 113 (terbit): seluruh isi naskah (content.js) dibaca ulang sebelum terbit; build dipindai: tanpa skrip/gaya/fetch dari luar, rujukan luar hanya tautan sumber Daftar Pustaka dan pemutar YouTube (youtube-nocookie). Artifact lama milik akun lain, jadi diterbitkan sebagai artifact baru (akun sekarang): https://claude.ai/artifact/3WPb5kiPGQMbKWhGvKEe8U (versi 1, 3,69 MB, privat; bagikan lewat menu Share di halaman). Untuk memperbarui: python build_single.py WARBULA-Buku-Navigasi _uji/warbula.html lalu publish file itu ke url di atas.
 
+- Sesi 114 (pengaturan Prettier di repo): .prettierrc (printWidth 110, tabWidth 2, semi, singleQuote, quoteProps preserve, trailingComma none, arrowParens avoid, endOfLine lf; sama dengan yang dipakai sejak sesi 102), .prettierignore (assets/vendor, Sumber, _uji, graphify-out, node_modules, *.md, *.txt), package.json dengan devDependency prettier 3.3.3 dan skrip "npm run rapikan" / "npm run cek-rapi"; node_modules di .gitignore. Enam file yang disunting lewat skrip setelah perapian dirapikan: pohon sintaks JS identik (beranda.js, peta.js, tampilan-imersif.js), isi CSS identik (01-dasar.css, 06-tampilan.css), index.html hanya pemenggalan baris skrip kecil di head; perilaku 48/48. Pasang sekali: npm install (di folder warbula).
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 

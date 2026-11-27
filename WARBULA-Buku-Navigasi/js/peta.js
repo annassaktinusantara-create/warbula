@@ -73,13 +73,11 @@ saatSiap(app => {
       .forEach(b => b.classList.toggle('active', b.dataset.district === st[1]));
     drawRoute(i);
     info.innerHTML = `<b>Perhentian ${i + 1} dari ${tourStops.length}</b><span>${st[0]} · ${app.escape(c.menuTitle || c.title)} · Kecamatan ${st[1]}${app.stamps.has(st[0]) ? ' · ✓ sudah dibaca' : ''}</span><div class="map-links"><button type="button" data-page="${c.page}">Buka bab →</button>${i > 0 ? '<button type="button" class="ghost" data-tour="prev">← Sebelumnya</button>' : ''}${i < tourStops.length - 1 ? '<button type="button" class="ghost" data-tour="next">Berikutnya →</button>' : '<button type="button" class="ghost" data-tour="end">Selesai tur</button>'}</div>`;
-    document
-      .querySelector(`.map-spot[data-district="${st[1]}"]`)
-      ?.scrollIntoView({
-        block: 'center',
-        inline: 'center',
-        behavior: app.reduced.matches ? 'auto' : 'smooth'
-      });
+    document.querySelector(`.map-spot[data-district="${st[1]}"]`)?.scrollIntoView({
+      block: 'center',
+      inline: 'center',
+      behavior: app.reduced.matches ? 'auto' : 'smooth'
+    });
   }
 
   function runTour(a) {

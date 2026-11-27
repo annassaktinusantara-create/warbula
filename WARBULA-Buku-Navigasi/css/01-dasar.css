@@ -2034,8 +2034,9 @@ main {
   letter-spacing: 0;
 }
 #book .book-page:not(.cover) .page-content::before {
-  background-image: url('../assets/foliage-corner-transparent.png'), url('../assets/foliage-corner-mirror.png'),
-    url('../assets/foliage-corner-transparent.png'), url('../assets/foliage-corner-mirror.png');
+  background-image: url('../assets/foliage-corner-transparent.png'),
+    url('../assets/foliage-corner-mirror.png'), url('../assets/foliage-corner-transparent.png'),
+    url('../assets/foliage-corner-mirror.png');
   background-position:
     top right,
     top left,

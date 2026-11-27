@@ -1,0 +1,10 @@
+# Pustaka pihak ketiga: jangan diubah
+WARBULA-Buku-Navigasi/assets/
+# Bahan sumber, catatan, dan hasil uji
+WARBULA-Buku-Navigasi/Sumber/
+_uji/
+graphify-out/
+node_modules/
+# Catatan proyek ditulis bebas (tidak diformat otomatis)
+*.md
+*.txt
