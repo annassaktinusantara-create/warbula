@@ -899,3 +899,48 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-alat] body.fok
   transform: translate(-50%, 0);
   pointer-events: auto;
 }
+
+/* Slider halaman desktop/tablet disamakan dengan slider bambu HP (komentar pemilik) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px !important;
+  margin: -9px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider::-webkit-slider-runnable-track {
+  height: 9px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, #6f8f4f 0 26px, #355f3f 26px 28px);
+  box-shadow: inset 0 2px 3px #0003;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -8.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7fa05a, #3d6a45);
+  border: 3px solid #e9dcae;
+  box-shadow: 0 2px 6px #0004;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider::-moz-range-track {
+  height: 9px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, #6f8f4f 0 26px, #355f3f 26px 28px);
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4d7a4b;
+  border: 3px solid #e9dcae;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) #pageSlider:focus-visible {
+  outline-offset: 2px;
+}
+html:is([data-tampilan='desktop'], [data-tampilan='tablet']) .reader-controls .progress-area span {
+  color: #2e4a3c;
+}

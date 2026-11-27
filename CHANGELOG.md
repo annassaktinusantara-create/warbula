@@ -655,11 +655,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 119 (komentar pemilik: "bawah navigasi juga sama", Mode Fokus): di desktop/tablet, pil Mode Fokus tidak lagi muncul sendiri (peek() di js/mode-fokus.js hanya untuk HP: kursor/ketukan di tepi atas, panah, saat masuk fokus) dan Rel Bab di bawah disembunyikan; keduanya tampil hanya bila <html data-alat> (tombol Alat). HP tidak berubah. Diuji 1366x768 (kursor di atas: pil/rel tidak tampil; klik Alat: tampil) dan 390x844 (rel tetap tampil); perilaku 48/48. Artifact versi 6. Cache: menu-152.
 
+- Sesi 120 (komentar pemilik: slider halaman desktop/tablet disamakan dengan HP): #pageSlider di desktop/tablet memakai gaya slider bambu HP (track 9 px repeating-linear-gradient hijau beruas, kenop 26 px radial hijau berbingkai #e9dcae, area sentuh 30 px, status #2e4a3c). Diperiksa visual 1366, 768, 390; perilaku 48/48. Artifact versi 7. Cache: menu-153.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-152). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-153). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
