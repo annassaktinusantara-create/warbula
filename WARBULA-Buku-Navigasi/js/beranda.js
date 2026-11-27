@@ -16,8 +16,7 @@ saatSiap(app => {
     simpan: '<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/>',
     malam: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
     penuh: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
-    lain: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>',
-    kapal: '<path d="M12 3v11M12 4c4 2 6 5 7 9h-7zM10.5 7c-2.5 2-4 4-4.5 6h4.5M3 16h18l-3 4H6z"/>'
+    lain: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'
   };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
   // titik interaktif: [koordinat x, y pada cover.png 1086x1448, nomor bab]
@@ -65,7 +64,7 @@ saatSiap(app => {
       </div>
       <h2>Daftar Bab</h2>
       <ol class="br-bab"></ol>
-      <button type="button" class="br-lanjut"><span></span>${svg('kapal')}</button>
+      <button type="button" class="br-lanjut"><span></span><span class="br-kapal" aria-hidden="true"><svg viewBox="0 0 48 34"><g class="bt"><path d="M24 3v18M24 4c7 3 11 9 12 16H24zM22 7c-5 3-8 8-9 13h9zM8 23h32l-5 6H13z"/></g><path class="wv" d="M0 31c4-3 8 3 12 0s8 3 12 0 8 3 12 0 8 3 12 0 8 3 12 0 8 3 12 0 8 3 12 0 8 3 12 0"/><path class="wv wv2" d="M-6 33.6c4-2 8 2 12 0s8 2 12 0 8 2 12 0 8 2 12 0 8 2 12 0 8 2 12 0 8 2 12 0 8 2 12 0"/></svg></span></button>
     </aside>`;
   document.body.append(B);
   const list = B.querySelector('.br-bab'),

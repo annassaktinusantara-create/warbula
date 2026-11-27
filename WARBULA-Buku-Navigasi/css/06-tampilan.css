@@ -828,3 +828,32 @@ html[data-tampilan='tablet'][data-orientasi='tegak'] .br-judul h1 {
 html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] main {
   padding-top: max(12px, calc((100vh - var(--tinggi-buku) - 56px) / 2)) !important;
 }
+
+/* kapal di tombol Lanjut/Mulai Beranda bergoyang di atas gelombang, seperti pil di HP (komentar pemilik) */
+.br-kapal svg {
+  display: block;
+  width: 46px !important;
+  height: 33px !important;
+  overflow: hidden;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.br-kapal .wv2 {
+  opacity: 0.55;
+  stroke-width: 1.2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .br-kapal .bt {
+    animation: btRock 4.2s ease-in-out infinite;
+    transform-origin: 24px 27px;
+  }
+  .br-kapal .wv {
+    animation: wvFlow 2.4s linear infinite;
+  }
+  .br-kapal .wv2 {
+    animation-duration: 3.8s;
+  }
+}
