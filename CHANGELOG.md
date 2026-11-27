@@ -645,11 +645,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 114 (pengaturan Prettier di repo): .prettierrc (printWidth 110, tabWidth 2, semi, singleQuote, quoteProps preserve, trailingComma none, arrowParens avoid, endOfLine lf; sama dengan yang dipakai sejak sesi 102), .prettierignore (assets/vendor, Sumber, _uji, graphify-out, node_modules, *.md, *.txt), package.json dengan devDependency prettier 3.3.3 dan skrip "npm run rapikan" / "npm run cek-rapi"; node_modules di .gitignore. Enam file yang disunting lewat skrip setelah perapian dirapikan: pohon sintaks JS identik (beranda.js, peta.js, tampilan-imersif.js), isi CSS identik (01-dasar.css, 06-tampilan.css), index.html hanya pemenggalan baris skrip kecil di head; perilaku 48/48. Pasang sekali: npm install (di folder warbula).
 
+- Sesi 115 (komentar pemilik pada artifact: "hapus background hijau" di lambang Ngawi Beranda): assets/logo-ngawi-transparan.png dibuat dari logo-ngawi.png (latar hijau #167232 yang menyambung ke tepi dihapus dengan isi banjir, tepi dihaluskan, dipotong ke batas lambang 539x700); Beranda memakai file ini. Sampul buku dan halaman lain tetap memakai logo lama (dibingkai). Artifact versi 2 terbit; HTML satu file di F:/rancangan program/WARBULA-Kebudayaan-Ngawi.html diperbarui (3,84 MB). Cache: menu-147.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-146). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-147). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

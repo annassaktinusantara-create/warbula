@@ -35,7 +35,7 @@ saatSiap(app => {
       <img class="br-art" src="./assets/cover.png?v=muslim-1" alt="Ilustrasi konseptual anak menjelajahi lanskap Ngawi">
       <div class="br-atas">
         <div class="br-merek">
-          <img src="./assets/logo-ngawi.png" alt="Lambang Kabupaten Ngawi">
+          <img src="./assets/logo-ngawi-transparan.png" alt="Lambang Kabupaten Ngawi">
           <img src="./assets/logo-stkip.png?v=transparan-1" alt="Logo STKIP Modern Ngawi">
           <span class="br-pil-merek">WARBULA</span>
         </div>
