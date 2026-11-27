@@ -19,11 +19,11 @@ saatSiap(app => {
     lain: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'
   };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-  // titik interaktif: [koordinat x, y pada cover.png 1086x1448, nomor bab]
+  // titik interaktif: [koordinat x, y pada assets/beranda.webp 1376x768, nomor bab]
   const TITIK = [
-    [520, 860, '04'], // gerbang benteng -> Benteng
-    [880, 1050, '01'], // sungai -> Sejarah (nama Ngawi: bambu di tepian Bengawan Solo dan Madiun)
-    [450, 1130, '02'] // peta di tangan anak-anak -> Peta Ngawi
+    [683, 440, '04'], // gerbang benteng -> Benteng
+    [1000, 595, '01'], // sungai -> Sejarah (nama Ngawi: bambu di tepian Bengawan Solo dan Madiun)
+    [465, 625, '02'] // peta di tangan anak-anak -> Peta Ngawi
   ].filter(t => ch(t[2]));
 
   const B = document.createElement('section');
@@ -31,7 +31,7 @@ saatSiap(app => {
   B.setAttribute('aria-label', 'Beranda WARBULA');
   B.innerHTML = `
     <div class="br-hero">
-      <img class="br-art" src="./assets/cover.png?v=muslim-1" alt="Ilustrasi konseptual anak menjelajahi lanskap Ngawi">
+      <img class="br-art" src="./assets/beranda.webp?v=1" alt="Ilustrasi konseptual dua anak membaca peta di dekat benteng, sawah, dan sungai di Ngawi">
       <div class="br-atas">
         <div class="br-merek">
           <img src="./assets/logo-ngawi-transparan.png" alt="Lambang Kabupaten Ngawi">
@@ -111,15 +111,15 @@ saatSiap(app => {
   function tata() {
     const W = art.clientWidth,
       H = art.clientHeight,
-      iw = art.naturalWidth || 1086,
-      ih = art.naturalHeight || 1448;
+      iw = art.naturalWidth || 1376,
+      ih = art.naturalHeight || 768;
     const s = Math.max(W / iw, H / ih),
       pos = getComputedStyle(art)
         .objectPosition.split(' ')
         .map(v => parseFloat(v) / 100);
     const ox = (W - iw * s) * pos[0],
       oy = (H - ih * s) * pos[1];
-    const k = iw / 1086; // koordinat TITIK mengacu ke cover.png asli 1086x1448; build satu file mengecilkannya
+    const k = iw / 1376; // koordinat TITIK mengacu ke ukuran asli gambar; build satu file bisa mengecilkannya
     B.querySelectorAll('.br-spot').forEach(b => {
       const x = ox + +b.dataset.x * k * s,
         y = oy + +b.dataset.y * k * s;

@@ -663,11 +663,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 123 (tangkapan layar pemilik: Daftar Bab Beranda jangan ada scroll): .br-bab kini overflow hidden + flex kolom; 16 baris berbagi tinggi panel (button max 44 px); <=760 px tinggi: huruf diperkecil; <=640 px: keterangan "Halaman N" disembunyikan. Tablet tegak: grid 2 kolom x 8 baris berbagi tinggi. Diukur 1280x720 (baris 32 px), 1366x768 (35), 1680x896 (43), 1920x1080 (55), 1024x768, 1180x820, 768x1024: gulir 0, semua baris di dalam, tidak tumpang tindih. Perilaku 48/48. Artifact versi 10. Cache: menu-157.
 
+- Sesi 124 (gambar Beranda baru dari pemilik, dibuat dari prompt Sumber/Prompt Gambar Beranda.md): assets/beranda.webp (1376x768, 16:9) menggantikan cover.png di Beranda (sampul buku di HP tetap cover.png). Titik interaktif dipindah ke koordinat gambar baru: gerbang benteng (683,440) -> Bab 04, sungai (1000,595) -> Bab 01, peta di tangan anak (465,625) -> Bab 02; skala koordinat kini terhadap lebar 1376. object-position 45% 50% (desktop dan tablet tegak); aturan lama 50% 70% yang tertimpa dihapus. Diperiksa 1366x768, 1920x1080, 1024x768, 768x1024: ketiga titik tepat pada objeknya. Catatan: resolusi 1376 px membuat gambar sedikit diperbesar di layar besar (1920x1080: ~1,4x). Perilaku 48/48. Build 4,14 MB. Artifact versi 11. Cache: menu-158.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-157). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-158). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

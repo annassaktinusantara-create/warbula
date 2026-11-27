@@ -385,7 +385,7 @@ html[data-beranda] :is(#bukaAlat, .day-toast, .trail-pill, #badgeToast) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 62%;
+  object-position: 45% 50%;
 }
 /* langit dibuat sedikit lebih terang agar judul terbaca */
 .br-hero::before {
@@ -800,9 +800,6 @@ html[data-tampilan='tablet'][data-orientasi='tegak'] .br-bab li::before {
   top: 0 !important;
   bottom: 0 !important;
 }
-html[data-tampilan='tablet'][data-orientasi='tegak'] .br-art {
-  object-position: 50% 70%;
-}
 html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] {
   --tinggi-buku: calc(min(757px, calc(100vh - 70px), calc((100vw - 40px) / 0.7385)) * var(--zoom-buku, 1));
 }
@@ -816,7 +813,7 @@ html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] .book-sc
   max-width: 559px !important;
 }
 html[data-tampilan='tablet'][data-orientasi='tegak'] .br-art {
-  object-position: 50% 58%;
+  object-position: 45% 50%;
 }
 html[data-tampilan='tablet'][data-orientasi='tegak'] .br-judul {
   top: 66px;
