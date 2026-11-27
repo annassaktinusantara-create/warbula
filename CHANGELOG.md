@@ -651,11 +651,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 117 (komentar pemilik: navigasi desktop/tablet dijadikan satu di tengah bawah buku): js/tampilan-imersif.js mengkloning .page-nav halaman yang tampak menjadi #navTengah di dalam #book (gaya #book .page-nav dan pembaruan status tombol dari inti.js ikut berlaku; klik lewat data-book-action), disejajarkan dengan baris navigasi halaman tiap pindah halaman/ukuran. Desktop + tablet mendatar mode baca: navigasi di tiap halaman disembunyikan, #navTengah tampil di tengah bentangan (min 360 px), nomor halaman kiri dipindah ke pojok luar (folio row-reverse) agar tidak tertutup. HP dan tablet tegak tetap navigasi per halaman (terbukti 0/144 screenshot beda). Perilaku 48/48; build: tombol Lanjut di navigasi tengah memindah halaman. Artifact versi 4. Cache: menu-150.
 
+- Sesi 118 (komentar pemilik: bilah atas di mode baca jangan muncul saat didekati kursor): pemicu kursor di tepi atas (mousemove clientY < 8) dihapus dari js/tampilan-imersif.js beserta fungsi aktif() yang jadi tak terpakai; bilah atas + dok hanya muncul lewat tombol Alat (tutup: klik di luar / Esc). Diuji: kursor ke tepi atas tidak memunculkan bilah, klik Alat memunculkan; perilaku 48/48. Artifact versi 5. Cache: menu-151.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-150). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-151). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

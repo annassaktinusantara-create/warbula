@@ -2,11 +2,10 @@
 /* Mode baca imersif (desktop + tablet), sesuai mockup pemilik:
    saat buku dibuka (bukan sampul), bilah atas, tab bab, dok alat, dan footer disembunyikan; buku mengisi layar.
    <html data-layar="sampul|baca"> diperbarui tiap pindah halaman.
-   <html data-alat> memunculkan bilah atas + dok sebagai lapisan (tombol "Alat", kursor di tepi atas, Esc menutup).
+   <html data-alat> memunculkan bilah atas + dok sebagai lapisan (hanya lewat tombol "Alat"; klik di luar atau Esc menutup).
    Aturan tampilannya di css/06-tampilan.css; HP dan tablet tegak tidak terpengaruh. */
 saatSiap(app => {
   const d = document.documentElement;
-  const aktif = () => d.dataset.tampilan === 'desktop' || d.dataset.tampilan === 'tablet';
   const tutup = () => d.removeAttribute('data-alat');
 
   function sync() {
@@ -34,10 +33,6 @@ saatSiap(app => {
     }
   );
 
-  // desktop: kursor menyentuh tepi atas memunculkan bilah atas
-  document.addEventListener('mousemove', e => {
-    if (aktif() && d.dataset.layar === 'baca' && e.clientY < 8) d.setAttribute('data-alat', '');
-  });
   // klik di luar bilah atas/dok/dialog menutup lapisan alat
   document.addEventListener('click', e => {
     if (!d.hasAttribute('data-alat')) return;
