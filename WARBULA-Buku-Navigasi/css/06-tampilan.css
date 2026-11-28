@@ -1047,3 +1047,29 @@ html[data-tampilan='tablet'][data-orientasi='tegak'] .br-bab {
   grid-template-rows: repeat(8, minmax(0, 1fr));
   column-gap: 18px;
 }
+
+/* Latar cat air bg-warbula.jpg di belakang buku: hanya desktop + tablet saat mode baca (HP tidak berubah).
+   Area kertas kosong di tengah gambar berada di belakang buku; ilustrasi di tepi kiri-kanan layar. */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] body {
+  background: #efe8d3 url('../assets/bg-warbula.jpg') center center / cover no-repeat fixed !important;
+}
+html[data-malam]:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] body {
+  background:
+    linear-gradient(#0e1411b3, #0e1411b3),
+    #0e1411 url('../assets/bg-warbula.jpg') center center / cover no-repeat fixed !important;
+}
+/* buku tampak menempel di kertas: bayangan lembut */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] #book {
+  box-shadow:
+    0 22px 40px -18px #3b4a2e66,
+    0 6px 14px -6px #3b4a2e33;
+}
+/* status halaman + slider di atas latar bergambar: alas krem tipis agar tetap terbaca */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca']
+  .reader-controls
+  .progress-area {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fbf6e6d9;
+  box-shadow: 0 2px 8px -4px #3b4a2e55;
+}

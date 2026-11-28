@@ -667,11 +667,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 125 (permintaan pemilik: masukkan ke GitHub dan terbitkan di sana): repo publik https://github.com/annassaktinusantara-create/warbula (branch main). GitHub Pages lewat workflow .github/workflows/pages.yml: tiap push ke main menerbitkan hanya file situs (index.html, content.js, .nojekyll, css, js, assets) dari WARBULA-Buku-Navigasi; folder Sumber, catatan .md/.txt, dan peluncur lokal ada di repo tetapi tidak di situs (dicek: /Sumber/... dan /CHANGELOG.md 404). Situs: https://annassaktinusantara-create.github.io/warbula/ (dicek terbuka, Beranda tampil, tanpa error konsol). GitHub CLI dipasang (winget) dan login sekali oleh pemilik. Memperbarui situs: commit lalu git push.
 
+- Sesi 126 (gambar latar dari pemilik, dibuat di Gemini dari prompt latar 21:9): assets/bg-warbula.jpg (1584x672) dipasang sebagai latar body di desktop + tablet saat mode baca (cover, tengah, fixed); HP tidak berubah (0/144 screenshot beda). Mode malam: latar diredupkan (lapisan #0e1411 70%). Buku diberi bayangan lembut; baris status + slider diberi alas krem tipis agar terbaca di atas ilustrasi. Beranda tetap memakai gambarnya sendiri. Catatan: di tablet tegak (sempit-tinggi) ilustrasi samping terpotong, yang tampak terutama kertasnya. Perilaku 48/48. Artifact versi 12. Cache: menu-159.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-158). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-159). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
