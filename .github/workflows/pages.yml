@@ -1,5 +1,6 @@
 # Menerbitkan folder WARBULA-Buku-Navigasi ke GitHub Pages setiap kali ada push ke main.
-# Situsnya statis (HTML/CSS/JS), jadi tidak ada langkah build.
+# Situsnya statis (HTML/CSS/JS), jadi tidak ada langkah build; job "siapkan" hanya mengumpulkan file situs.
+# Dua job terpisah (pola templat resmi GitHub) agar langkah terbit selalu menemukan berkas yang diunggah.
 name: Terbitkan WARBULA ke GitHub Pages
 
 on:
@@ -14,19 +15,16 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  terbit:
+  siapkan:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       # hanya file situs yang diterbitkan; folder Sumber, catatan, dan peluncur lokal tetap di repo saja
-      - name: Siapkan isi situs
+      - name: Kumpulkan file situs
         run: |
           mkdir _site
           cd WARBULA-Buku-Navigasi
@@ -34,5 +32,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  terbit:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
