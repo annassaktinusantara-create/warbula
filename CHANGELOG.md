@@ -669,6 +669,8 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 126 (gambar latar dari pemilik, dibuat di Gemini dari prompt latar 21:9): assets/bg-warbula.jpg (1584x672) dipasang sebagai latar body di desktop + tablet saat mode baca (cover, tengah, fixed); HP tidak berubah (0/144 screenshot beda). Mode malam: latar diredupkan (lapisan #0e1411 70%). Buku diberi bayangan lembut; baris status + slider diberi alas krem tipis agar terbaca di atas ilustrasi. Beranda tetap memakai gambarnya sendiri. Catatan: di tablet tegak (sempit-tinggi) ilustrasi samping terpotong, yang tampak terutama kertasnya. Perilaku 48/48. Artifact versi 12. Cache: menu-159.
 
+- Sesi 127 (GitHub Pages): penerbitan sesi 126 gagal dua kali di langkah deploy-pages ("No artifacts named github-pages were found") padahal unggahan berhasil; workflow diubah ke pola templat resmi GitHub: job "siapkan" (checkout, configure-pages, kumpulkan file situs, upload-pages-artifact) lalu job "terbit" (needs: siapkan, deploy-pages). Penerbitan berikutnya lulus; bg-warbula.jpg dan CSS baru tayang di https://annassaktinusantara-create.github.io/warbula/.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
