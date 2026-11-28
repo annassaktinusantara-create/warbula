@@ -134,7 +134,7 @@ function init() {
     else if (p.kind === 'article')
       h += `<h2>${title(p.title)}</h2>${p.image ? `<figure class="history-photo"><img src="${escape(p.image)}" alt="${escape(p.imageAlt)}" width="1280" height="960"><figcaption>${escape(p.imageCaption)}</figcaption></figure>` : ''}<p>${escape(p.text)}</p>${(p.paragraphs || []).map(s => `<p>${escape(s)}</p>`).join('')}${p.note ? `<div class="callout"><strong>${p.note.includes('?') ? 'AYO PIKIRKAN' : 'CATATAN JELAJAH'}</strong><p>${escape(p.note)}</p></div>` : ''}`;
     else if (p.kind === 'video')
-      h += `<h2>${title(p.title)}</h2><p>${escape(p.text)}</p><button type="button" class="video-card" data-video="${escape(p.videoId)}"><span aria-hidden="true">▶</span><strong>Buka video pengamatan</strong><small>Memerlukan koneksi internet</small></button><div class="callout"><strong>AYO AMATI</strong><p>${escape(p.note)}</p></div>`;
+      h += `<h2>${title(p.title)}</h2><p>${escape(p.text)}</p><button type="button" class="video-card" data-video="${escape(p.videoId)}"><span aria-hidden="true">▶</span><strong>Buka video pengamatan</strong><small>${p.platform === 'tiktok' ? 'Video TikTok · ' : ''}Memerlukan koneksi internet</small></button><div class="callout"><strong>AYO AMATI</strong><p>${escape(p.note)}</p></div>`;
     else if (p.kind === 'quiz')
       h += `<h2>${title(p.title)}</h2><div class="quiz-pair">${p.questions.map(q => `<section class="quiz-card" data-question="${escape(q.id)}"><h3>${escape(q.prompt)}</h3><div class="quiz-options" role="group" aria-label="${escape(q.prompt)}">${q.options.map((opt, n) => `<button type="button" class="quiz-option" data-choice="${n}" aria-pressed="false"><span>${String.fromCharCode(65 + n)}</span>${escape(opt)}</button>`).join('')}</div><button type="button" class="quiz-check" data-check="${escape(q.id)}">Periksa</button><p class="quiz-feedback" role="status" aria-live="polite">Pilih satu jawaban, lalu periksa.</p></section>`).join('')}</div>`;
     else if (p.kind === 'quiz-summary')
@@ -1816,9 +1816,15 @@ function init() {
   document.addEventListener('click', e => {
     const trigger = e.target.closest('[data-video]');
     if (!trigger || !videoIds.has(trigger.dataset.video)) return;
-    const id = trigger.dataset.video;
-    videoFrame.src = 'https://www.youtube-nocookie.com/embed/' + id;
-    $('#videoOriginal').href = 'https://www.youtube.com/watch?v=' + id;
+    const id = trigger.dataset.video,
+      p = pages.find(x => x.kind === 'video' && x.videoId === id),
+      tiktok = p && p.platform === 'tiktok';
+    videoFrame.src = tiktok
+      ? 'https://www.tiktok.com/player/v1/' + id + '?description=1&music_info=1'
+      : 'https://www.youtube-nocookie.com/embed/' + id;
+    videoDialog.classList.toggle('tegak', !!tiktok);
+    $('#videoOriginal').href = tiktok ? p.videoUrl : 'https://www.youtube.com/watch?v=' + id;
+    $('#videoOriginal').textContent = tiktok ? 'buka video di TikTok ↗' : 'buka video di YouTube ↗';
     videoDialog.showModal();
   });
   $('#closeVideo').onclick = () => videoDialog.close();

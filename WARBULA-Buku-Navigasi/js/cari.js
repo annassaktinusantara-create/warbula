@@ -19,6 +19,8 @@ saatSiap(app => {
       'source',
       'sourceName',
       'videoId',
+      'videoUrl',
+      'platform',
       'icon',
       'kind',
       'number',

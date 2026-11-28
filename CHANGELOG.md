@@ -675,11 +675,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 129 (pemilik: "pastikan iconnya simpel"): tombol − dan + pada kontrol zoom memakai ikon garis SVG tipis (stroke 1,8, ujung bulat) yang sama gayanya dengan ikon tombol Alat, bukan karakter teks. Perilaku 48/48. Artifact versi 14. Cache: menu-162.
 
+- Sesi 130 (permintaan pemilik: video TikTok untuk Monumen Soerjo dan Museum Radjiman, konsep seperti video Tari Orek-Orek): dua halaman "Ruang pengamatan" baru (kind video, platform tiktok, videoUrl): "Mengamati Monumen Soerjo" (TikTok @moch_dzikry 7710895073403227400) setelah "Peristiwa yang dikenang", dan "Mengamati Rumah Radjiman" (7711124636267810056) setelah "Benda sederhana, cerita berharga". Kalimat pengantar hanya memakai fakta yang sudah ada di naskah (patung tiga tokoh, alas segi lima, relief; patung, perabot, alat rumah tangga, benda pusaka) dan ajakan mengamati berupa pertanyaan, karena isi video tidak diperiksa. Pemutar: inti.js memilih tiktok.com/player/v1/<id> (dialog .tegak 9:16) atau YouTube; tautan cadangan "buka video di TikTok"; kartu video bertuliskan "Video TikTok". Kedua video dicantumkan di Daftar pustaka 16 dari 16 (judul jadi "Foto dan video pengamatan"). Total halaman 72 -> 74; nomor halaman bab 06 dst. dan readPage kuis digeser dan dicek menunjuk halaman yang benar. Semua halaman baru muat tanpa pengecilan (HP 360/390, desktop). Perilaku 48/48; tata letak 11 ukuran tanpa gulir. Catatan: halaman terakhir pembaca lama (localStorage) bisa bergeser 1-2 halaman sekali. Cache: menu-163.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-162). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-163). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

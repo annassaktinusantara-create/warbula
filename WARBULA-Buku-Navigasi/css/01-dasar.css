@@ -1554,6 +1554,18 @@ main {
   border: 0;
   background: #183d30;
 }
+/* video TikTok: tegak 9:16, dialog menyempit dan tinggi mengikuti layar */
+#videoDialog.tegak {
+  width: auto;
+  max-width: 94vw;
+}
+#videoDialog.tegak #videoFrame {
+  width: auto;
+  height: min(74vh, 640px);
+  aspect-ratio: 9/16;
+  display: block;
+  margin: 0 auto;
+}
 #closeVideo {
   font-size: 30px;
   padding: 2px 10px;

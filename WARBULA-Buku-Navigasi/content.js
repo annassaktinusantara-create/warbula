@@ -51,7 +51,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Rumah dan Museum Dr. Radjiman',
-      'page': 22,
+      'page': 23,
       'group': 'Jejak masa lampau',
       'number': '06',
       'menuTitle': 'Museum Radjiman',
@@ -59,7 +59,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Penthul Melikan',
-      'page': 26,
+      'page': 28,
       'group': 'Seni dan tradisi',
       'number': '07',
       'menuTitle': 'Penthul Melikan',
@@ -67,7 +67,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Keduk Beji',
-      'page': 30,
+      'page': 32,
       'group': 'Seni dan tradisi',
       'number': '08',
       'menuTitle': 'Keduk Beji',
@@ -75,7 +75,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Tari Orek-Orek',
-      'page': 34,
+      'page': 36,
       'group': 'Seni dan tradisi',
       'number': '09',
       'menuTitle': 'Tari Orek-Orek',
@@ -83,7 +83,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Membandingkan warisan',
-      'page': 38,
+      'page': 40,
       'group': 'Belajar dan beraksi',
       'number': '10',
       'menuTitle': 'Bandingkan Warisan',
@@ -91,7 +91,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Merawat warisan kita',
-      'page': 40,
+      'page': 42,
       'group': 'Belajar dan beraksi',
       'number': '11',
       'menuTitle': 'Merawat Warisan',
@@ -99,7 +99,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Latihan & refleksi',
-      'page': 44,
+      'page': 46,
       'group': 'Belajar dan beraksi',
       'number': '12',
       'menuTitle': 'Latihan dan Refleksi',
@@ -107,19 +107,19 @@ window.WARBULA_CONTENT = {
     },
     {
       'title': 'Glosarium',
-      'page': 52,
+      'page': 54,
       'group': 'Penutup',
       'number': ''
     },
     {
       'title': 'Daftar pustaka',
-      'page': 55,
+      'page': 57,
       'group': 'Sumber dan kredit',
       'number': ''
     },
     {
       'title': 'Penutup',
-      'page': 71,
+      'page': 73,
       'group': 'Akhir perjalanan',
       'number': ''
     }
@@ -362,6 +362,18 @@ window.WARBULA_CONTENT = {
       ]
     },
     {
+      'kind': 'video',
+      'label': 'Ruang pengamatan',
+      'title': 'Mengamati\nMonumen Soerjo',
+      'platform': 'tiktok',
+      'videoId': '7710895073403227400',
+      'videoUrl': 'https://www.tiktok.com/@moch_dzikry/video/7710895073403227400',
+      'text':
+        'Lihat Monumen Soerjo lebih dekat melalui video. Bandingkan dengan bacaan: patung tiga tokoh berdiri di atas alas berbentuk segi lima yang dihiasi relief.',
+      'note':
+        'Berapa patung yang terlihat? Di bagian mana relief tampak? Catat hanya hal yang benar-benar terlihat di video.'
+    },
+    {
       'kind': 'article',
       'label': 'Monumen Soerjo · aktivitas',
       'title': 'Mengenang dengan\nsikap yang baik',
@@ -406,6 +418,18 @@ window.WARBULA_CONTENT = {
         'Amati bentuk rumah dan benda yang dipamerkan. Bacalah label untuk mengetahui nama, fungsi, serta hubungan benda itu dengan Radjiman.',
         'Bedakan apa yang benar-benar kamu lihat dengan dugaanmu. Jika informasi belum jelas, tanyakan kepada petugas atau pendamping.'
       ]
+    },
+    {
+      'kind': 'video',
+      'label': 'Ruang pengamatan',
+      'title': 'Mengamati\nRumah Radjiman',
+      'platform': 'tiktok',
+      'videoId': '7711124636267810056',
+      'videoUrl': 'https://www.tiktok.com/@moch_dzikry/video/7711124636267810056',
+      'text':
+        'Jelajahi rumah peninggalan Dr. Radjiman melalui video. Bandingkan dengan bacaan: di rumah ini terdapat patung, perabot, alat rumah tangga, dan benda pusaka.',
+      'note':
+        'Benda apa yang paling menarik perhatianmu? Apa yang dapat diceritakan benda itu tentang pemiliknya?'
     },
     {
       'kind': 'article',
@@ -710,7 +734,7 @@ window.WARBULA_CONTENT = {
           ],
           'answer': 1,
           'explanation': 'Dr. Radjiman menjadi ketua BPUPK yang membahas persiapan kemerdekaan Indonesia.',
-          'readPage': 23
+          'readPage': 24
         },
         {
           'id': 'penthul',
@@ -719,7 +743,7 @@ window.WARBULA_CONTENT = {
           'answer': 0,
           'explanation':
             'Penthul Melikan dikenal melalui topeng, gerak kelompok, serta iringan pertunjukannya.',
-          'readPage': 26
+          'readPage': 28
         }
       ]
     },
@@ -739,7 +763,7 @@ window.WARBULA_CONTENT = {
           'answer': 2,
           'explanation':
             'Kegiatan membersihkan kawasan sendang memperlihatkan kerja sama dan tanggung jawab terhadap lingkungan.',
-          'readPage': 31
+          'readPage': 33
         },
         {
           'id': 'orek',
@@ -748,7 +772,7 @@ window.WARBULA_CONTENT = {
           'answer': 1,
           'explanation':
             'Bentuk tari karya Sri Widajati dikembangkan dari kesenian Orek-Orek dan diperkenalkan pada 1981.',
-          'readPage': 34
+          'readPage': 36
         }
       ]
     },
@@ -1256,7 +1280,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'references',
-      'title': 'Foto Tari Orek-Orek',
+      'title': 'Foto dan video\npengamatan',
       'entries': [
         {
           'type': 'FRAME VIDEO PILIHAN PENYUSUN',
@@ -1265,6 +1289,22 @@ window.WARBULA_CONTENT = {
             'Sayekti Hanafi (@syabila928). TikTok, video 7601446200281287957. Gambar pratinjau dari video yang diberikan pengguna; frame utuh, rasio dipertahankan. Diakses 15 November 2026. Hak atas gambar tetap pada pemilik video.',
           'url': 'https://www.tiktok.com/@syabila928/video/7601446200281287957',
           'linkLabel': 'Video sumber gambar'
+        },
+        {
+          'type': 'VIDEO PENGAMATAN',
+          'title': 'Monumen Soerjo',
+          'text':
+            '@moch_dzikry. TikTok, video 7710895073403227400. Video pilihan pengguna, ditautkan melalui pemutar TikTok. Diakses 28 November 2026. Hak atas video tetap pada pemiliknya.',
+          'url': 'https://www.tiktok.com/@moch_dzikry/video/7710895073403227400',
+          'linkLabel': 'Buka video'
+        },
+        {
+          'type': 'VIDEO PENGAMATAN',
+          'title': 'Rumah Dr. Radjiman',
+          'text':
+            '@moch_dzikry. TikTok, video 7711124636267810056. Video pilihan pengguna, ditautkan melalui pemutar TikTok. Diakses 28 November 2026. Hak atas video tetap pada pemiliknya.',
+          'url': 'https://www.tiktok.com/@moch_dzikry/video/7711124636267810056',
+          'linkLabel': 'Buka video'
         }
       ],
       'label': 'Daftar pustaka · 16 dari 16'
