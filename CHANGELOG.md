@@ -665,6 +665,8 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 124 (gambar Beranda baru dari pemilik, dibuat dari prompt Sumber/Prompt Gambar Beranda.md): assets/beranda.webp (1376x768, 16:9) menggantikan cover.png di Beranda (sampul buku di HP tetap cover.png). Titik interaktif dipindah ke koordinat gambar baru: gerbang benteng (683,440) -> Bab 04, sungai (1000,595) -> Bab 01, peta di tangan anak (465,625) -> Bab 02; skala koordinat kini terhadap lebar 1376. object-position 45% 50% (desktop dan tablet tegak); aturan lama 50% 70% yang tertimpa dihapus. Diperiksa 1366x768, 1920x1080, 1024x768, 768x1024: ketiga titik tepat pada objeknya. Catatan: resolusi 1376 px membuat gambar sedikit diperbesar di layar besar (1920x1080: ~1,4x). Perilaku 48/48. Build 4,14 MB. Artifact versi 11. Cache: menu-158.
 
+- Sesi 125 (permintaan pemilik: masukkan ke GitHub dan terbitkan di sana): repo publik https://github.com/annassaktinusantara-create/warbula (branch main). GitHub Pages lewat workflow .github/workflows/pages.yml: tiap push ke main menerbitkan hanya file situs (index.html, content.js, .nojekyll, css, js, assets) dari WARBULA-Buku-Navigasi; folder Sumber, catatan .md/.txt, dan peluncur lokal ada di repo tetapi tidak di situs (dicek: /Sumber/... dan /CHANGELOG.md 404). Situs: https://annassaktinusantara-create.github.io/warbula/ (dicek terbuka, Beranda tampil, tanpa error konsol). GitHub CLI dipasang (winget) dan login sekali oleh pemilik. Memperbarui situs: commit lalu git push.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
