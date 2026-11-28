@@ -33,9 +33,9 @@ saatSiap(app => {
   zoom.setAttribute('role', 'group');
   zoom.setAttribute('aria-label', 'Ukuran buku');
   zoom.innerHTML =
-    '<button type="button" class="zm-kurang" aria-label="Perkecil buku">−</button>' +
+    '<button type="button" class="zm-kurang" aria-label="Perkecil buku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
     '<span class="zm-nilai" aria-live="polite">100%</span>' +
-    '<button type="button" class="zm-tambah" aria-label="Perbesar buku">+</button>';
+    '<button type="button" class="zm-tambah" aria-label="Perbesar buku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>';
   const kurang = zoom.querySelector('.zm-kurang'),
     tambah = zoom.querySelector('.zm-tambah'),
     nilai = zoom.querySelector('.zm-nilai');

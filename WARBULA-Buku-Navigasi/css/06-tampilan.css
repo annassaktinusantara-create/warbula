@@ -1105,3 +1105,17 @@ html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] .topbar 
 html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] .topbar .header-actions {
   margin-left: auto;
 }
+
+/* ikon − dan + zoom: garis tipis, sama gayanya dengan ikon tombol Alat */
+#zoomBuku button {
+  display: inline-grid;
+  place-items: center;
+}
+#zoomBuku button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

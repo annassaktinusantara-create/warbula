@@ -673,11 +673,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 128 (foto tablet pemilik: tombol zoom menutupi ikon bilah atas; zoom ingin sampai 70%): (1) #zoomBuku kini kontrol "− 100% +" (role=group): langkah 10%, 100% -> 70%, tombol - nonaktif di 70% dan + di 100%; tetap mulai 100% tiap dibuka. (2) Saat bilah atas dimunculkan lewat Alat, .header-actions diberi margin-right = max(0, 258px - ruang kanan bilah) sehingga ikon tidak tertutup kontrol zoom + Alat; tablet tegak menyembunyikan judul "Ngawi" di bilah atas agar ikon tidak menimpanya. Diukur 1024x768, 1180x820, 1366x1024, 768x1024, 1366x768, 1680x896, 1920x1080: 0 ikon tertutup; zoom 70% contoh 1366x768 halaman 520x704 -> 364x493. Perilaku 48/48. Artifact versi 13. Cache: menu-161.
 
+- Sesi 129 (pemilik: "pastikan iconnya simpel"): tombol − dan + pada kontrol zoom memakai ikon garis SVG tipis (stroke 1,8, ujung bulat) yang sama gayanya dengan ikon tombol Alat, bukan karakter teks. Perilaku 48/48. Artifact versi 14. Cache: menu-162.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-161). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-162). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.
