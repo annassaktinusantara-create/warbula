@@ -26,31 +26,39 @@ saatSiap(app => {
   };
   document.body.append(btn);
 
-  // Zoom buku 100% / 90% di samping tombol Alat (komentar pemilik); selalu mulai 100% setiap dibuka
-  const zoom = document.createElement('button');
-  zoom.type = 'button';
+  // Zoom buku "− 100% +" di samping tombol Alat (komentar pemilik): 100% sampai 70%, langkah 10%;
+  // selalu mulai 100% setiap dibuka (tidak disimpan)
+  const zoom = document.createElement('div');
   zoom.id = 'zoomBuku';
-  let kecil = false;
+  zoom.setAttribute('role', 'group');
+  zoom.setAttribute('aria-label', 'Ukuran buku');
+  zoom.innerHTML =
+    '<button type="button" class="zm-kurang" aria-label="Perkecil buku">−</button>' +
+    '<span class="zm-nilai" aria-live="polite">100%</span>' +
+    '<button type="button" class="zm-tambah" aria-label="Perbesar buku">+</button>';
+  const kurang = zoom.querySelector('.zm-kurang'),
+    tambah = zoom.querySelector('.zm-tambah'),
+    nilai = zoom.querySelector('.zm-nilai');
+  let persen = 100;
   function pasangZoom() {
-    d.style.setProperty('--zoom-buku', kecil ? '0.9' : '1');
-    zoom.textContent = kecil ? '90%' : '100%';
-    zoom.setAttribute(
-      'aria-label',
-      'Ukuran buku ' + zoom.textContent + ', ketuk untuk ' + (kecil ? '100%' : '90%')
-    );
-    zoom.setAttribute('aria-pressed', String(kecil));
+    d.style.setProperty('--zoom-buku', String(persen / 100));
+    nilai.textContent = persen + '%';
+    kurang.disabled = persen <= 70;
+    tambah.disabled = persen >= 100;
     // flipbook menghitung ulang ukurannya saat jendela berubah ukuran
     window.dispatchEvent(new Event('resize'));
     setTimeout(() => window.dispatchEvent(new Event('resize')), 150);
   }
-  zoom.onclick = e => {
+  zoom.addEventListener('click', e => {
     e.stopPropagation();
-    kecil = !kecil;
+    if (e.target.closest('.zm-kurang')) persen = Math.max(70, persen - 10);
+    else if (e.target.closest('.zm-tambah')) persen = Math.min(100, persen + 10);
+    else return;
     pasangZoom();
-  };
+  });
   document.body.append(zoom);
-  zoom.textContent = '100%';
-  zoom.setAttribute('aria-label', 'Ukuran buku 100%, ketuk untuk 90%');
+  tambah.disabled = true;
+
   new MutationObserver(() => btn.setAttribute('aria-expanded', String(d.hasAttribute('data-alat')))).observe(
     d,
     {

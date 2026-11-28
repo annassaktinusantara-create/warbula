@@ -956,7 +956,7 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mend
 html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] .side-arrow {
   display: none !important;
 }
-/* tombol zoom buku 100% / 90% di samping tombol Alat */
+/* kontrol zoom buku "− 100% +" di samping tombol Alat */
 #zoomBuku {
   display: none;
 }
@@ -968,10 +968,8 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca']:
   z-index: 71;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 62px;
-  min-height: 40px;
-  padding: 0 12px;
+  height: 40px;
+  padding: 0 3px;
   border-radius: 999px;
   border: 1px solid #cfd8bb;
   background: linear-gradient(#fffdf4, #f1f2e0);
@@ -980,25 +978,52 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca']:
   font:
     700 13px/1 Georgia,
     serif;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
 }
 html[data-tampilan='tablet'][data-layar='baca'] #zoomBuku {
-  min-height: 44px;
+  height: 44px;
   right: 108px;
 }
-#zoomBuku[aria-pressed='true'] {
-  background: #234b3d;
-  color: #fff8e6;
-  border-color: #234b3d;
+#zoomBuku button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font:
+    700 18px/1 system-ui,
+    sans-serif;
+  cursor: pointer;
 }
-#zoomBuku:focus-visible {
+html[data-tampilan='tablet'] #zoomBuku button {
+  width: 38px;
+  height: 38px;
+}
+#zoomBuku button:hover:not(:disabled) {
+  background: #e6ebd6;
+}
+#zoomBuku button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#zoomBuku button:focus-visible {
   outline: 3px solid #d9a427;
-  outline-offset: 2px;
+  outline-offset: 1px;
+}
+.zm-nilai {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 html[data-malam] #zoomBuku {
   filter: invert(1) hue-rotate(180deg);
 }
+/* bilah atas yang dimunculkan lewat Alat: ikon digeser ke kiri agar tidak tertutup kontrol zoom + Alat
+   (ruang kanan bilah = max(24px, (lebar - 1080px) / 2); kontrol menempati ~250px dari tepi kanan) */
+html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca'] .topbar .header-actions {
+  margin-right: max(0px, calc(258px - max(24px, (100vw - 1080px) / 2)));
+}
+
 /* buku + status selalu di tengah layar secara vertikal (terlihat saat zoom 90%) */
 html:is([data-tampilan='desktop'], [data-tampilan='tablet'][data-orientasi='mendatar'])[data-layar='baca']
   main {
@@ -1072,4 +1097,11 @@ html:is([data-tampilan='desktop'], [data-tampilan='tablet'])[data-layar='baca']
   border-radius: 999px;
   background: #fbf6e6d9;
   box-shadow: 0 2px 8px -4px #3b4a2e55;
+}
+/* tablet tegak: bilah atas sempit, judul "Ngawi" disembunyikan agar ikon tidak menimpanya */
+html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] .topbar .header-title {
+  display: none !important;
+}
+html[data-tampilan='tablet'][data-orientasi='tegak'][data-layar='baca'] .topbar .header-actions {
+  margin-left: auto;
 }
